@@ -1,0 +1,746 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "data_updated_at": "2026-12-23T10:50:14+09:00",
+    "data_snapshot_label": "2026-12-23",
+    "disclaimer": "이 자료실은 일반 안내용 요약이며 법적 자문이 아닙니다. 최종 적용은 개인정보보호위원회·국가법령정보센터의 공식 원문과 담당 부서 검토를 따르세요.",
+    "law_versions": [
+      {
+        "name": "개인정보 보호법",
+        "effective_date": "2026-09-11",
+        "note": "법률 제21445호, 2026-03-10 일부개정",
+        "url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=283839"
+      },
+      {
+        "name": "개인정보 보호법 시행령",
+        "effective_date": "2026-11-10",
+        "note": "대통령령 제36804호(2026-11-10 타법개정). 유출 가능성 통지·CPO 신고 등 주요 개정은 2026-09-11 시행 대통령령 제36671호",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"
+      },
+      {
+        "name": "개인정보의 안전성 확보조치 기준",
+        "effective_date": "2026-07-01",
+        "note": "개인정보보호위원회고시 제2026-9호 (제15조제5호·제18조는 2027-01-01 시행)",
+        "url": "https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000281400"
+      },
+      {
+        "name": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 (약칭: 인공지능기본법)",
+        "effective_date": "2026-01-22",
+        "note": "법률 제21311호, 2026-01-20 일부개정",
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260122&lsiSeq=282791"
+      }
+    ],
+    "auto_update": {
+      "last_run": "2026-12-23T10:50:14+09:00",
+      "status": "ok",
+      "sources": {
+        "BS074": {
+          "name": "보도자료",
+          "fetched": 10,
+          "error": null
+        },
+        "BS216": {
+          "name": "고시·훈령",
+          "fetched": 10,
+          "error": null
+        },
+        "BS217": {
+          "name": "안내서",
+          "fetched": 13,
+          "error": null
+        }
+      },
+      "added_last_run": 33
+    }
+  },
+  "items": [
+    {
+      "id": "pipa-21445",
+      "type": "법률",
+      "title": "개인정보 보호법 일부개정 (법률 제21445호)",
+      "org": "국가법령정보센터 · 개인정보보호위원회",
+      "date": "2026-03-10",
+      "effective": "2026-09-11",
+      "status": "시행 중",
+      "summary": "개인정보 유출 사전예방과 피해구제를 강화한 2026년 개정법. 반복·고의·중과실 유출에 대한 징벌적 과징금(매출액 10% 이내), 사전 예방투자 과징금 감경, CEO 최종책임 명시, CPO 이사회 의결·신고, 유출 가능성 통지제, ISMS-P 인증 의무화(2027.7.1. 시행) 등을 담았다.",
+      "highlights": [
+        "반복·고의·중대한 과실 등 중대 위반 시 전체 매출액의 10% 이내 징벌적 과징금(제64조의2제2항 신설)",
+        "사전 예방 투자·보호체계 강화 시 과징금 의무 감경(제64조의2제6항 신설)",
+        "사업주·대표자(CEO)의 최종 책임 명시(제30조의3 신설), 개인정보 보호책임자(CPO) 권한 강화(제31조)",
+        "일정 규모 이상 처리자: CPO 지정·변경·해제 시 이사회 의결 및 보호위원회 신고 의무(제31조제3항 신설)",
+        "유출 가능성 통지제 도입(제34조제2항 신설), 유출등에 위조·변조·훼손 포함, 손해배상·분쟁조정 등 권리행사 방법 통지 추가(제34조제1항 제6·7호)",
+        "중요 개인정보처리자 개인정보 보호(ISMS-P) 인증 의무화(제32조의2제1항 단서) — 2027년 7월 1일 시행"
+      ],
+      "links": [
+        {
+          "label": "개정문·개정이유 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=283839"
+        },
+        {
+          "label": "보도자료 — 9월 11일부터 시행 (개인정보보호위원회, 2026-09-10)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12459"
+        }
+      ],
+      "tags": [
+        "유출",
+        "과징금",
+        "CPO",
+        "통지",
+        "인증"
+      ]
+    },
+    {
+      "id": "decree-36671",
+      "type": "시행령",
+      "title": "개인정보 보호법 시행령 일부개정 (대통령령 제36671호)",
+      "org": "국가법령정보센터 · 개인정보보호위원회",
+      "date": "2026-09-10",
+      "effective": "2026-09-11",
+      "status": "시행 중 (현행: 대통령령 제36804호, 2026-11-10 타법개정)",
+      "summary": "개정법의 위임사항을 구체화했다. 유출 통지·신고 72시간 기준, 유출 가능성 통지 요건·절차, CPO 지정·변경·해제 신고 대상과 절차, 과징금 감경 기준 등을 정했다.",
+      "highlights": [
+        "유출 통지·신고: 유출등이 되었음을 알게 된 때부터 72시간 이내(제39조, 제40조). 긴급조치·천재지변 시 사유 해소 후 즉시 가능",
+        "신고 대상: 1천명 이상 정보주체 유출 / 민감정보·고유식별정보 유출 / 외부 불법 접근에 의한 유출(제40조제1항)",
+        "유출 가능성 통지: 불법 접근 정황 등으로 유출 가능성이 높다고 합리적으로 판단되는 경우 72시간 내 통지(제39조의2·제39조의3 신설)",
+        "CPO 신고 대상: 연간 매출액등 1,800억원 초과, 고등교육기관, 상급종합병원, 공공시스템운영기관 등 — 사유 발생일부터 6개월 이내 신고(제32조제3항·제4항)"
+      ],
+      "links": [
+        {
+          "label": "시행령 조문 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"
+        },
+        {
+          "label": "보도자료 — 개정 법령 시행 (개인정보보호위원회, 2026-09-10)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12459"
+        }
+      ],
+      "tags": [
+        "유출",
+        "72시간",
+        "CPO",
+        "시행령"
+      ]
+    },
+    {
+      "id": "gosi-2026-9",
+      "type": "고시",
+      "title": "개인정보의 안전성 확보조치 기준 (개인정보보호위원회고시 제2026-9호)",
+      "org": "개인정보보호위원회",
+      "date": "2026-07-01",
+      "effective": "2026-07-01",
+      "status": "시행 중 (일부 조항 2027-01-01 시행)",
+      "summary": "법 제29조·시행령 제30조에 따른 기술적·관리적·물리적 안전조치의 최소 기준. 내부 관리계획, 접근통제, 암호화, 접속기록 보관, 물리적 안전조치 등을 규정한다.",
+      "highlights": [
+        "내부 관리계획 수립·시행·점검 및 정기 교육(제4조)",
+        "접근권한 최소화·접근통제(제6조), 일일평균 100만명 이상 이용자 처리 시 인터넷망 차단 등(제6조의2)",
+        "암호화(제7조): 비밀번호 일방향 암호화, 주민등록번호·여권번호·운전면허번호·외국인등록번호·신용카드번호·계좌번호·생체인식정보 암호화 저장, 구간 암호화",
+        "접속기록 1년 이상 보관. 5만명 이상 처리, 고유식별정보·민감정보 처리, 기간통신사업자는 2년 이상(제8조제1항)",
+        "제15조제5호 및 제18조는 2027년 1월 1일부터 시행"
+      ],
+      "links": [
+        {
+          "label": "고시 원문 안내 (개인정보보호위원회, 2026-07-02)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=G010020010&nttId=12226"
+        },
+        {
+          "label": "행정규칙 (국가법령정보센터)",
+          "url": "https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000281400"
+        }
+      ],
+      "tags": [
+        "안전조치",
+        "암호화",
+        "접속기록",
+        "고시"
+      ]
+    },
+    {
+      "id": "guide-2026-11",
+      "type": "안내서",
+      "title": "개인정보의 안전성 확보조치 기준 안내서 (2026.11)",
+      "org": "개인정보보호위원회 신기술개인정보과",
+      "date": "2026-11-05",
+      "effective": "",
+      "status": "현재 안내서",
+      "summary": "고시 일부 개정(2026.7.1.) 사항을 반영한 개인정보의 안전성 확보조치 기준 해설 안내서.",
+      "highlights": [
+        "고시 조문별 해설과 적용 기준",
+        "2026년 7월 1일 개정 사항 반영"
+      ],
+      "links": [
+        {
+          "label": "안내서 게시글 (개인정보보호위원회, 2026-11-05)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=G010030020&nttId=12611"
+        }
+      ],
+      "tags": [
+        "안전조치",
+        "안내서"
+      ]
+    },
+    {
+      "id": "ai-basic-law",
+      "type": "법률",
+      "title": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 (약칭: 인공지능기본법)",
+      "org": "국가법령정보센터 · 과학기술정보통신부",
+      "date": "2026-01-20",
+      "effective": "2026-01-22",
+      "status": "시행 중",
+      "summary": "AI 기본법 전면 시행. 고영향·생성형 AI 기반 운용 사실 사전 고지, 생성형 AI 결과물 표시, 실제와 구분하기 어려운 가상 음향·이미지·영상의 고지·표시 의무 등을 규정한다.",
+      "highlights": [
+        "사전 고지(제31조제1항): 고영향·생성형 AI 기반 서비스 제공 시 이용자에게 미리 고지",
+        "생성물 표시(제31조제2항): 생성형 AI 결과물임을 표시",
+        "가상 음향·이미지·영상(딥페이크 등)은 이용자가 명확히 인식할 수 있는 방식으로 고지·표시(제31조제3항)",
+        "고영향 AI: 사전 검토(제33조), 위험관리·설명방안 등 사업자 책무(제34조), 영향평가 노력(제35조)",
+        "투명성 의무는 1년 이상 계도기간 운영(2026-01-21 과기정통부 발표, 계도기간 중 사실조사·과태료 부과 유예)"
+      ],
+      "links": [
+        {
+          "label": "법령 원문 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260122&lsiSeq=282791"
+        },
+        {
+          "label": "정책뉴스 — 인공지능기본법 22일 시행 (대한민국 정책브리핑, 2026-01-21)",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380"
+        }
+      ],
+      "tags": [
+        "AI",
+        "딥페이크",
+        "생성형",
+        "표시의무"
+      ]
+    },
+    {
+      "id": "ai-transparency-guide",
+      "type": "안내서",
+      "title": "인공지능 투명성 확보 안내 지침 (가이드라인)",
+      "org": "과학기술정보통신부",
+      "date": "2026-01-21",
+      "effective": "",
+      "status": "공개",
+      "summary": "AI 기본법 제31조 투명성 확보 의무의 구체적 이행 방법. 서비스 환경 내 표현과 외부 반출(다운로드·공유)을 구분하고, 딥페이크 등 가상 생성물은 사람이 명확히 인식할 수 있는 표시를 의무화했다.",
+      "highlights": [
+        "의무 주체: 이용자에게 AI 제품·서비스를 직접 제공하는 인공지능 사업자(국내 이용자 대상 해외 사업자 포함)",
+        "서비스 환경 내 표현은 UI·로고 등 유연한 표시 허용, 외부 반출 시 사람 인식 표시 또는 기계 판독 표시",
+        "딥페이크 등 실제와 구분하기 어려운 생성물은 사람이 명확히 인식하는 방식으로 표시"
+      ],
+      "links": [
+        {
+          "label": "정책뉴스 — 인공지능기본법 시행·투명성 의무 (대한민국 정책브리핑, 2026-01-21)",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380"
+        }
+      ],
+      "tags": [
+        "AI",
+        "투명성",
+        "가이드라인"
+      ]
+    },
+    {
+      "id": "smart-glass-guide",
+      "type": "안내서",
+      "title": "스마트 글래스 개인정보 보호 안내서",
+      "org": "개인정보보호위원회 신기술개인정보과",
+      "date": "2026-12-18",
+      "effective": "",
+      "status": "공개",
+      "summary": "개발·제조사, 서비스 제공자, 업무 목적 도입·운영자, 이용자별 보호 기준을 제시한 첫 안내서. 법적 의무와 권고 사항을 구분하고 수집·이용·AI 분석·학습·전송·제공·저장·파기 단계별 기준을 담았다.",
+      "highlights": [
+        "비례성·적법성·투명성 등 8가지 기본 원칙과 처리 단계별 보호 기준",
+        "주체별 체크리스트 구분 — 도입·운영자는 촬영 사실 표시, 목적 외 사용 금지 등 점검",
+        "스마트 글래스는 이동형 영상정보처리기기 관련 기준이 적용될 수 있음(개인정보 보호법 제25조의2 등)"
+      ],
+      "links": [
+        {
+          "label": "보도자료 — 스마트 글래스 개인정보 보호 안내서 공개 (개인정보보호위원회, 2026-12-18)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12742"
+        }
+      ],
+      "tags": [
+        "AI 영상",
+        "스마트 글래스",
+        "영상정보",
+        "안내서"
+      ]
+    },
+    {
+      "id": "transfer-request-2027",
+      "type": "제도안내",
+      "title": "개인정보 전송요구권, 2027년 2월부터 민간 전 분야 시행 예정",
+      "org": "개인정보보호위원회",
+      "date": "2026-12-07",
+      "effective": "2027-02 (예정)",
+      "status": "시행 예정",
+      "summary": "정보주체가 자신의 개인정보를 자신 또는 지정한 제3자에게 전송할 것을 요구할 수 있는 본인전송요구권(법 제35조의2)이 2027년 2월부터 민간 전 분야로 본격 시행될 예정이다.",
+      "highlights": [
+        "근거: 개인정보 보호법 제35조의2(개인정보의 전송 요구)",
+        "민간 전 분야 본격 시행: 2027년 2월(개인정보위 보도자료, 2026-12-07)",
+        "사업자는 전송요구 접수·본인확인·전송 방식 등 대응 절차를 사전에 준비해야 함"
+      ],
+      "links": [
+        {
+          "label": "보도자료 — 내년 2월부터 본인전송요구권 민간 전 분야 본격 시행 (대한민국 정책브리핑, 2026-12-07)",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792519"
+        }
+      ],
+      "tags": [
+        "전송요구권",
+        "마이데이터",
+        "2027"
+      ]
+    },
+    {
+      "id": "cyber-privacy-measures",
+      "type": "정책",
+      "title": "선제적·회복력 중심 사이버보안·개인정보보호 종합대책",
+      "org": "관계부처 합동 · 개인정보보호위원회",
+      "date": "2026-12-17",
+      "effective": "",
+      "status": "발표",
+      "summary": "AI 기반 공격 증가에 대응해 상시 예방·능동 방어 중심으로 전환하는 종합대책. 2027년 1분기까지 방치된 계정·권한, 미사용 웹사이트·API, 미조치 취약점, 처리기간 경과 개인정보를 집중 점검하고 2027년 유출·침해 통합 신고창구를 시범운영한다.",
+      "highlights": [
+        "2027년 1분기까지 보호 사각지대 집중 점검 — 불필요한 계정·접근권한, 미사용 웹사이트·API, 미조치 취약점, 기간 경과 미삭제 개인정보",
+        "AI 기반 상시 위험관리 체계 2028년까지 정착",
+        "보호 투자·책임 이행 시 최대 40% 감경 + 조기 탐지·신속 신고 등 추가 최대 40% 감경",
+        "유출·침해사고 통합 신고창구 2027년 시범운영"
+      ],
+      "links": [
+        {
+          "label": "보도자료 — AI 시대 사이버보안·개인정보 보호체계 전환 (개인정보보호위원회, 2026-12-17)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12740"
+        }
+      ],
+      "tags": [
+        "종합대책",
+        "점검",
+        "유출"
+      ]
+    },
+    {
+      "id": "pseudonym-rule",
+      "type": "훈령",
+      "title": "가명정보 관리 및 제공에 관한 규정 (국무총리훈령 제924호)",
+      "org": "국가법령정보센터",
+      "date": "2026-03-25",
+      "effective": "2026-09-26",
+      "status": "시행 중",
+      "summary": "공공부문 가명정보의 관리·제공 절차와 기준을 정한 훈령.",
+      "highlights": [
+        "공공부문 가명정보의 관리·제공 기준",
+        "개인정보 보호법 제28조의2~제28조의5 및 가명정보 결합·반출 고시와 함께 적용"
+      ],
+      "links": [
+        {
+          "label": "행정규칙 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2200000108621"
+        }
+      ],
+      "tags": [
+        "가명정보",
+        "공공",
+        "훈령"
+      ]
+    },
+    {
+      "id": "cpo-meeting-2026-12-22",
+      "type": "보도자료",
+      "title": "2026년 개인정보 유출 신고 1,508건 — 공공·민간 CPO 간담회",
+      "org": "개인정보보호위원회 자율보호정책과",
+      "date": "2026-12-22",
+      "effective": "",
+      "status": "보도자료",
+      "summary": "개인정보위가 공공·민간 개인정보 보호책임자(CPO)와 유출 대응 간담회를 열었다. 2026년 1~11월 유출 신고는 1,508건(민간 1,153건, 공공 355건)으로 2025년 447건 대비 크게 늘었다. 5개 분야 20개 우선조치 사항을 안내했다.",
+      "highlights": [
+        "2026년 1~11월 유출 신고 1,508건(민간 1,153, 공공 355) — 2025년 447건 대비 증가",
+        "인터넷 노출 시스템 점검, 계정·접근권한 관리, 수탁사·상용 SW 관리, 정보자산 관리, 개인정보 취급자 관리 등 5개 분야 20개 우선조치",
+        "장기 미사용 계정·권한 회수, 구버전 API 삭제 등 긴급 점검 당부"
+      ],
+      "links": [
+        {
+          "label": "보도자료 원문 (개인정보보호위원회, 2026-12-22)",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12749"
+        }
+      ],
+      "tags": [
+        "유출",
+        "CPO",
+        "보도자료"
+      ]
+    },
+    {
+      "id": "impact-gosi-2025-7",
+      "type": "고시",
+      "title": "개인정보 영향평가에 관한 고시 (고시 제2025-7호)",
+      "org": "개인정보보호위원회",
+      "date": "2025-09-05",
+      "effective": "2025-09-05",
+      "status": "시행 중",
+      "summary": "공공기관 개인정보 영향평가의 절차와 기준을 정한 고시. 대상·절차는 개인정보 보호법 제33조 및 시행령 제35조를 따른다.",
+      "highlights": [
+        "영향평가 대상: 민감정보·고유식별정보 5만명 이상, 연계 50만명 이상, 100만명 이상 개인정보파일(시행령 제35조)",
+        "평가기관 지정 및 영향평가서 작성·제출 절차"
+      ],
+      "links": [
+        {
+          "label": "행정규칙 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=73485&efYd=0"
+        }
+      ],
+      "tags": [
+        "영향평가",
+        "고시"
+      ]
+    },
+    {
+      "id": "pseudonym-gosi-2025-8",
+      "type": "고시",
+      "title": "가명정보의 결합 및 반출 등에 관한 고시 (고시 제2025-8호)",
+      "org": "개인정보보호위원회",
+      "date": "2025-09-09",
+      "effective": "2025-09-09",
+      "status": "시행 중",
+      "summary": "가명정보 결합의 절차·방법, 전문기관 지정, 결합 정보 반출 및 승인 기준을 정한 고시.",
+      "highlights": [
+        "서로 다른 처리자 간 가명정보 결합은 지정 전문기관이 수행(법 제28조의3)",
+        "결합 정보 반출 시 가명처리·승인 절차"
+      ],
+      "links": [
+        {
+          "label": "행정규칙 (국가법령정보센터)",
+          "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000263732"
+        }
+      ],
+      "tags": [
+        "가명정보",
+        "결합",
+        "고시"
+      ]
+    }
+  ],
+  "feed": [
+    {
+      "id": "BS074-12750",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "개인정보위, 가명정보 우수사례를 공유하고 공공데이터 활용의 실무 길잡이를 제시한다",
+      "dept": "데이터안전정책과",
+      "date": "2026-12-22",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12750"
+    },
+    {
+      "id": "BS074-12749",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "개인정보위, 공공‧민간 CPO와 함께 개인정보 유출 대응체계 강화 나선다",
+      "dept": "자율보호정책과",
+      "date": "2026-12-22",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12749"
+    },
+    {
+      "id": "BS074-12747",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "퇴직공무원 전문성으로 개인정보 지킨 10개월, ‘개인정보 안전 지킴이’ 해단식 개최",
+      "dept": "조사총괄과",
+      "date": "2026-12-22",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12747"
+    },
+    {
+      "id": "BS074-12746",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "개인정보위, 아태지역 아동·청소년 개인정보 보호 연구 결과 공개",
+      "dept": "국제협력담당관",
+      "date": "2026-12-22",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12746"
+    },
+    {
+      "id": "BS074-12743",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "개인정보위, 각 부처 개인정보보호책임자(CPO)들과 공공부문 개인정보 유출 대응 강화",
+      "dept": "개인정보보호정책과",
+      "date": "2026-12-21",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12743"
+    },
+    {
+      "id": "BS216-12745",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 한국으로 이전된 개인정보의 처리와 관련한 ｢개인정보 보호법｣의 해석과 적용을 위한 보완규정(제2026-17호",
+      "dept": "법무감사담당관",
+      "date": "2026-12-21",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12745"
+    },
+    {
+      "id": "BS074-12742",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "「스마트 글래스 개인정보 보호 안내서」 공개",
+      "dept": "신기술개인정보과",
+      "date": "2026-12-18",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12742"
+    },
+    {
+      "id": "BS217-12741",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 스마트글래스 개인정보 보호 안내서",
+      "dept": "신기술개인정보과",
+      "date": "2026-12-18",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12741"
+    },
+    {
+      "id": "BS074-12740",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "AI 시대에 맞춰 국가 사이버보안·개인정보 보호체계를 상시 예방, 능동 방어 중심으로 전환",
+      "dept": "사전실태점검과",
+      "date": "2026-12-17",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12740"
+    },
+    {
+      "id": "BS074-12739",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "인공지능·양자컴퓨팅 시대, 개인정보 현안을 기술 전문가들과 함께 풀어간다",
+      "dept": "신기술개인정보과",
+      "date": "2026-12-17",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12739"
+    },
+    {
+      "id": "BS074-12738",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "개인정보위, 정부혁신 TF 구성 및 국민제안 창구 운영",
+      "dept": "혁신기획담당관",
+      "date": "2026-12-17",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12738"
+    },
+    {
+      "id": "BS074-12736",
+      "board": "보도자료",
+      "board_id": "BS074",
+      "title": "인공지능 대전환의 시대, 데이터 가치가 국민에게 돌아간다. ‘데이터 주권‧활용 간담회’ 개최",
+      "dept": "서비스혁신팀",
+      "date": "2026-12-16",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12736"
+    },
+    {
+      "id": "BS216-12716",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[훈령] 자율기구 공공실태점검단 설치 및 운영에 관한 규정(훈령 개정 제139호, 2026.12.12. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-12-14",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12716"
+    },
+    {
+      "id": "BS217-12619",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보관리 전문기관 지정 안내서 및 신청 관련 양식",
+      "dept": "범정부 마이데이터추진단",
+      "date": "2026-11-05",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12619"
+    },
+    {
+      "id": "BS217-12611",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보의 안전성 확보조치 기준 안내서(2026.11.)",
+      "dept": "신기술개인정보과",
+      "date": "2026-11-05",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12611"
+    },
+    {
+      "id": "BS217-12605",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보위 안내서 전체 목록('26.10.30. 기준)",
+      "dept": "개인정보보호정책과",
+      "date": "2026-10-30",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12605"
+    },
+    {
+      "id": "BS216-12599",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[훈령] 개인정보보호위원회 적극행정 면책제도 운영 규정(훈령 개정 제138호, 2026.10.26. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-10-28",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12599"
+    },
+    {
+      "id": "BS216-12598",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[훈령] 개인정보보호위원회 규제업무 운영규정(훈령 개정 제137호, 2026.10.22. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-10-28",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12598"
+    },
+    {
+      "id": "BS217-12504",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[기타 자료] 2025 가명정보 활용 우수사례집",
+      "dept": "데이터안전정책과",
+      "date": "2026-09-16",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12504"
+    },
+    {
+      "id": "BS216-12495",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 개인정보 보호 법규 위반에 대한 징계권고 기준(개인정보위고시 제2026-16호, 2026.9.11. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12495"
+    },
+    {
+      "id": "BS216-12494",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 개인정보 보호 법규 위반에 대한 고발 기준(개인정보위고시 제2026-15호, 2026.9.11. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12494"
+    },
+    {
+      "id": "BS216-12493",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 개인정보 보호법 위반에 대한 과태료 부과기준(개인정보위고시 제2026-14호, 2026.9.11. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12493"
+    },
+    {
+      "id": "BS216-12491",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 개인정보 보호위원회의 조사 및 처분에 관한 규정(개인정보위고시 제2026-13호, 2026.9.11. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12491"
+    },
+    {
+      "id": "BS216-12490",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] 개인정보 보호법 위반에 대한 과징금 부과기준(개인정보위고시 제2026-12호, 2026.9.11. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12490"
+    },
+    {
+      "id": "BS217-12501",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보 보호책임자 지정·신고 실무 매뉴얼(2026.9.)",
+      "dept": "디지털소통팀",
+      "date": "2026-09-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12501"
+    },
+    {
+      "id": "BS216-12484",
+      "board": "고시·훈령",
+      "board_id": "BS216",
+      "title": "[고시] [과거 지침] ｢개인정보 보호위원회 처분결과의 공표기준｣(2020.11.18. 시행)",
+      "dept": "법무감사담당관",
+      "date": "2026-09-14",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12484"
+    },
+    {
+      "id": "BS217-12468",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 과징금 투자감경제도 안내서",
+      "dept": "조사총괄과",
+      "date": "2026-09-11",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12468"
+    },
+    {
+      "id": "BS217-12465",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보 유출등 대응 안내서(2026.9.)",
+      "dept": "조사총괄과",
+      "date": "2026-09-11",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12465"
+    },
+    {
+      "id": "BS217-12436",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 공공 AX 프라이버시 보호 안내서(2026.7.)",
+      "dept": "인공지능프라이버시팀",
+      "date": "2026-08-31",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12436"
+    },
+    {
+      "id": "BS217-12353",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보위 안내서 전체 목록(260731 기준)",
+      "dept": "개인정보보호정책과",
+      "date": "2026-08-03",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12353"
+    },
+    {
+      "id": "BS217-12199",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] (전 분야 마이데이터) 개인정보 전송요구권 제도 안내서(2026.6. 개정)",
+      "dept": "범정부 마이데이터추진단",
+      "date": "2026-06-25",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12199"
+    },
+    {
+      "id": "BS217-12183",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 보건의료데이터 활용 가이드라인(2025.12.)",
+      "dept": "데이터안전정책과",
+      "date": "2026-06-15",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12183"
+    },
+    {
+      "id": "BS217-11429",
+      "board": "안내서",
+      "board_id": "BS217",
+      "title": "[현재 안내서] 개인정보 안내서 전체 목록('26.3.31. 기준)",
+      "dept": "개인정보보호정책과",
+      "date": "2025-08-19",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=11429"
+    }
+  ],
+  "official_links": [
+    {
+      "label": "개인정보보호위원회 보도자료",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074"
+    },
+    {
+      "label": "개인정보보호위원회 고시·훈령",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS216"
+    },
+    {
+      "label": "개인정보보호위원회 안내서",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS217"
+    },
+    {
+      "label": "국가법령정보센터 — 개인정보 보호법",
+      "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95"
+    },
+    {
+      "label": "국가법령정보센터 — 개인정보 보호법 시행령",
+      "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"
+    },
+    {
+      "label": "국가법령정보센터 법령 검색",
+      "url": "https://www.law.go.kr/LSW/lsSc.do?query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95"
+    }
+  ]
+}

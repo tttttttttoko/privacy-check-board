@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="대한민국 개인정보 보호법 기준 빠른 검색·판정, 100% 브라우저 로컬 파일 점검, 최신 법령·고시 자료실, 검토 요청 템플릿을 제공하는 정적 웹보드">
+<meta name="robots" content="noindex, nofollow">
+<title>개인정보 보안 점검 보드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f6fb;
+  --bg-soft:#eaf0f9;
+  --card:#ffffff;
+  --card-2:#f8fafd;
+  --text:#122033;
+  --text-soft:#44546b;
+  --muted:#6b7a90;
+  --border:#dbe3ef;
+  --border-strong:#c3cfe0;
+  --accent:#2456e6;
+  --accent-soft:#e8eeff;
+  --accent-text:#1b41b8;
+  --danger:#c22a2a;
+  --danger-bg:#fdeeee;
+  --danger-border:#f2c0c0;
+  --caution:#9a5a00;
+  --caution-bg:#fff5df;
+  --caution-border:#f0d08a;
+  --safe:#0b7347;
+  --safe-bg:#e7f6ee;
+  --safe-border:#b6dfca;
+  --shadow:0 10px 28px rgba(18,32,51,.07);
+  --radius:16px;
+  --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0b1220;
+  --bg-soft:#0f192b;
+  --card:#121c2f;
+  --card-2:#16223a;
+  --text:#e9eff9;
+  --text-soft:#b8c6db;
+  --muted:#8b9bb4;
+  --border:#24324a;
+  --border-strong:#32435f;
+  --accent:#82a4ff;
+  --accent-soft:#1a2a4d;
+  --accent-text:#b9ccff;
+  --danger:#ff8f86;
+  --danger-bg:#341a1d;
+  --danger-border:#6b2c31;
+  --caution:#ffcb70;
+  --caution-bg:#332711;
+  --caution-border:#6d5320;
+  --safe:#71e8bb;
+  --safe-bg:#0f2c24;
+  --safe-border:#1f5a49;
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent-text)}
+.hidden{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{max-width:1120px;margin:0 auto;padding:14px 20px 0}
+.header-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-icon{font-size:26px;line-height:1}
+.brand-title{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand-sub{margin:0;font-size:12.5px;color:var(--muted)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.theme-btn{
+  border:1px solid var(--border-strong);background:var(--card);
+  border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--text-soft);
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.security-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 8px}
+.sec-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:700;color:var(--safe);
+  background:var(--safe-bg);border:1px solid var(--safe-border);
+  padding:5px 10px;border-radius:999px;
+}
+.meta-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--text-soft);
+  background:var(--card);border:1px solid var(--border);
+  padding:5px 10px;border-radius:999px;
+}
+.meta-badge strong{color:var(--text)}
+.details-how{
+  margin:0 0 8px;font-size:12.5px;color:var(--text-soft);
+}
+.details-how summary{cursor:pointer;color:var(--accent-text);font-weight:600;width:max-content}
+.details-how .how-body{
+  margin-top:8px;padding:12px 14px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--card-2);
+}
+.details-how ul{margin:6px 0 0;padding-left:18px}
+.details-how li{margin:3px 0}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;margin-top:4px;scrollbar-width:thin}
+.tab-btn{
+  border:none;background:transparent;cursor:pointer;
+  padding:11px 16px 12px;border-radius:12px 12px 0 0;
+  font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;
+  border-bottom:3px solid transparent;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn[aria-selected="true"]{color:var(--accent-text);border-bottom-color:var(--accent);background:var(--card);}
+.tab-count{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent-text);
+}
+
+/* ---------- layout ---------- */
+main{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+.panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel-head{margin-bottom:16px}
+.panel-head h2{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.panel-head p{margin:0;color:var(--text-soft);font-size:14px}
+.section-title{font-size:16px;font-weight:800;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title small{font-weight:500;color:var(--muted);font-size:12.5px}
+
+/* ---------- search tab ---------- */
+.search-bar{
+  display:flex;gap:8px;align-items:center;
+  background:var(--card);border:1.5px solid var(--border-strong);border-radius:14px;
+  padding:6px 10px 6px 14px;box-shadow:var(--shadow);
+}
+.search-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.search-ico{font-size:18px;color:var(--muted)}
+.search-bar input{
+  flex:1;border:none;outline:none;background:transparent;
+  padding:9px 2px;font-size:16px;min-width:0;
+}
+.search-clear{
+  border:none;background:var(--bg-soft);color:var(--text-soft);cursor:pointer;
+  border-radius:999px;padding:6px 11px;font-size:12.5px;
+}
+.search-clear:hover{background:var(--accent-soft);color:var(--accent-text)}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.chip-label{font-size:12.5px;color:var(--muted);margin-right:2px}
+.chip{
+  border:1px solid var(--border);background:var(--card);color:var(--text-soft);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent-text)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .chip[aria-pressed="true"]{color:#0b1220}
+.chip-quick{background:var(--card-2)}
+.chip-quick.active{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.filter-btn{
+  border:1px solid var(--border);background:var(--card);border-radius:12px;
+  padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text-soft);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.filter-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.filter-btn .n{font-weight:600;font-size:12px;color:var(--muted)}
+.result-line{margin:18px 0 10px;font-size:13.5px;color:var(--text-soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-line strong{color:var(--text)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px;
+  border-left:5px solid var(--border-strong);
+}
+.card.danger{border-left-color:var(--danger)}
+.card.caution{border-left-color:var(--caution)}
+.card.safe{border-left-color:var(--safe)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
+  padding:3px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+}
+.badge.danger{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border)}
+.badge.caution{color:var(--caution);background:var(--caution-bg);border-color:var(--caution-border)}
+.badge.safe{color:var(--safe);background:var(--safe-bg);border-color:var(--safe-border)}
+.badge.sev-high{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border)}
+.badge.sev-medium{color:var(--caution);background:var(--caution-bg);border-color:var(--caution-border)}
+.badge.sev-low{color:var(--text-soft);background:var(--bg-soft);border-color:var(--border)}
+.cat-chip{font-size:11.5px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--border);padding:2px 9px;border-radius:999px}
+.card h3{margin:0;font-size:17px;letter-spacing:-.01em;flex:1 1 240px}
+.why{margin:0 0 10px;font-size:14px;color:var(--text-soft)}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.ref{font-size:12px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:8px;padding:3px 9px}
+.card h4{margin:12px 0 6px;font-size:13px;color:var(--text);letter-spacing:0}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.checklist li{font-size:13.5px;color:var(--text-soft)}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);flex:none}
+.checklist input:checked + span{text-decoration:line-through;color:var(--muted)}
+.note{
+  margin:10px 0 0;font-size:12.5px;color:var(--text-soft);
+  background:var(--card-2);border:1px dashed var(--border-strong);border-radius:10px;padding:8px 11px;
+}
+.card-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.link-out{font-size:12.5px;color:var(--accent-text);text-decoration:none;font-weight:600}
+.link-out:hover{text-decoration:underline}
+.btn{
+  border:1.5px solid var(--accent);background:var(--accent);color:#fff;
+  border-radius:11px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;line-height:1.3;
+}
+html[data-theme="dark"] .btn{color:#0b1220}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--card);color:var(--accent-text);border-color:var(--border-strong)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.small{padding:6px 11px;font-size:12.5px;border-radius:9px}
+.btn.selected{background:var(--safe);border-color:var(--safe);color:#fff}
+html[data-theme="dark"] .btn.selected{color:#06251b}
+.empty-state{
+  text-align:center;padding:38px 20px;border:1.5px dashed var(--border-strong);border-radius:var(--radius);
+  color:var(--muted);background:var(--card-2);
+}
+.empty-state strong{display:block;color:var(--text-soft);font-size:15px;margin-bottom:4px}
+
+/* ---------- scan tab ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid-2{grid-template-columns:1fr}}
+.dropzone{
+  border:2px dashed var(--border-strong);border-radius:var(--radius);
+  background:var(--card);padding:26px 20px;text-align:center;cursor:pointer;
+  transition:.15s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;
+}
+.dropzone:hover,.dropzone:focus-visible{border-color:var(--accent);outline:none;background:var(--accent-soft)}
+.dropzone.drag{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.005)}
+.dropzone .dz-ico{font-size:32px}
+.dropzone .dz-title{font-weight:800;font-size:15px}
+.dropzone .dz-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+.paste-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.paste-box textarea{
+  width:100%;min-height:118px;resize:vertical;border:1.5px solid var(--border-strong);border-radius:12px;
+  padding:11px 12px;background:var(--card-2);font-size:13.5px;outline:none;line-height:1.55;
+}
+.paste-box textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.notice-box{
+  margin-top:14px;border:1px solid var(--caution-border);background:var(--caution-bg);color:var(--text);
+  border-radius:12px;padding:12px 14px;font-size:13px;
+}
+.notice-box strong{color:var(--caution)}
+.notice-box ul{margin:6px 0 0;padding-left:18px}
+.scan-summary{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  border-radius:var(--radius);padding:16px 18px;margin-top:18px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow);
+  border-left:6px solid var(--border-strong);
+}
+.scan-summary.danger{border-left-color:var(--danger);background:linear-gradient(90deg,var(--danger-bg),var(--card) 55%)}
+.scan-summary.caution{border-left-color:var(--caution);background:linear-gradient(90deg,var(--caution-bg),var(--card) 55%)}
+.scan-summary.safe{border-left-color:var(--safe);background:linear-gradient(90deg,var(--safe-bg),var(--card) 55%)}
+.scan-summary .big{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.scan-summary .sub{font-size:13px;color:var(--text-soft)}
+.scan-summary .spacer{flex:1}
+.scan-sources{margin:10px 2px 0;font-size:12px;color:var(--muted)}
+.scan-sources code{background:var(--bg-soft);padding:1px 6px;border-radius:6px}
+.type-card{
+  border:1px solid var(--border);background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px;
+}
+.type-card .tc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.type-card h4{margin:0;font-size:15px}
+.type-card .cnt{font-size:12.5px;font-weight:800;color:var(--text-soft);margin-left:auto}
+.type-card .desc{margin:0 0 8px;font-size:13px;color:var(--text-soft)}
+.sample-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.sample{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:3px 8px;color:var(--text)}
+.sample .ln{color:var(--muted);margin-right:5px}
+.type-card .act{font-size:12.5px;color:var(--text-soft);margin:0}
+.info-box{margin-top:18px;border:1px solid var(--border);background:var(--card-2);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text-soft)}
+.info-box summary{cursor:pointer;font-weight:700;color:var(--text)}
+.info-box table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.info-box th,.info-box td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.info-box th{color:var(--muted);font-weight:700;white-space:nowrap}
+
+/* ---------- laws tab ---------- */
+.laws-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.law-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.law-card .lc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.type-chip{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text-soft)}
+.type-chip.법률{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border)}
+.type-chip.시행령{background:var(--caution-bg);color:var(--caution);border-color:var(--caution-border)}
+.type-chip.고시{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+.law-card h3{margin:0;font-size:16px;flex:1 1 260px}
+.law-card .dates{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.law-summary{margin:0 0 8px;font-size:13.5px;color:var(--text-soft)}
+.law-card ul{margin:4px 0 10px;padding-left:18px;font-size:13px;color:var(--text-soft)}
+.law-card li{margin:3px 0}
+.law-links{display:flex;flex-wrap:wrap;gap:8px}
+.law-links a{
+  font-size:12.5px;font-weight:600;text-decoration:none;color:var(--accent-text);
+  border:1px solid var(--border-strong);border-radius:9px;padding:5px 10px;background:var(--card-2);
+}
+.law-links a:hover{border-color:var(--accent);text-decoration:underline}
+.feed-list{display:grid;gap:6px}
+.feed-item{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);
+  border-radius:11px;background:var(--card);text-decoration:none;color:inherit;
+}
+.feed-item:hover{border-color:var(--accent);background:var(--card-2)}
+.feed-item .f-date{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px;min-width:78px}
+.feed-item .f-main{flex:1;min-width:0}
+.feed-item .f-title{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.45}
+.feed-item .f-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.feed-item .f-board{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--bg-soft);color:var(--text-soft);border:1px solid var(--border);white-space:nowrap}
+.load-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* ---------- review tab ---------- */
+.review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media (max-width:900px){.review-grid{grid-template-columns:1fr}}
+.review-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.review-box h3{margin:0 0 10px;font-size:15.5px}
+.pill-list{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.pill-item{
+  display:flex;gap:8px;align-items:center;justify-content:space-between;
+  border:1px solid var(--border);border-radius:10px;padding:7px 10px;background:var(--card-2);font-size:13px;
+}
+.pill-item .pi-label{display:flex;gap:7px;align-items:center;min-width:0}
+.pill-item .pi-title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill-remove{border:none;background:transparent;cursor:pointer;color:var(--muted);font-size:15px;padding:0 4px;line-height:1}
+.pill-remove:hover{color:var(--danger)}
+#reviewText{
+  width:100%;min-height:380px;resize:vertical;border:1.5px solid var(--border-strong);border-radius:12px;
+  padding:13px 14px;background:var(--card-2);font-size:13px;line-height:1.62;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",var(--font);
+  white-space:pre-wrap;outline:none;
+}
+#reviewText:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.issue-guide{margin-top:14px;border:1px dashed var(--border-strong);border-radius:12px;padding:12px 14px;background:var(--card-2);font-size:13px;color:var(--text-soft)}
+.issue-guide h4{margin:0 0 6px;font-size:13.5px;color:var(--text)}
+.issue-guide ol{margin:6px 0 0;padding-left:20px}
+.issue-guide li{margin:4px 0}
+.warn-line{color:var(--danger);font-weight:700}
+
+/* ---------- misc ---------- */
+.footer{
+  max-width:1120px;margin:0 auto;padding:0 20px 44px;font-size:12px;color:var(--muted);
+  line-height:1.7;
+}
+.footer strong{color:var(--text-soft)}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--bg);font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.2s ease;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){
+  .header-inner{padding:12px 14px 0}
+  main{padding:18px 14px 50px}
+  .card{padding:15px 14px}
+  .tabs{gap:0}
+  .tab-btn{padding:10px 11px;font-size:13px}
+  .search-bar input{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <div>
+          <h1 class="brand-title">개인정보 보안 점검 보드</h1>
+          <p class="brand-sub">대한민국 「개인정보 보호법」·고시·안내서 기준 · 빠른 판정 · 로컬 파일 점검</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="다크/라이트 모드 전환">🌓 테마</button>
+      </div>
+    </div>
+
+    <div class="security-row">
+      <span class="sec-badge" id="secBadge">🔒 파일·검색어 외부 전송 0바이트 (100% 브라우저 로컬 처리)</span>
+      <span class="meta-badge" id="metaUpdated">법령 데이터 기준: 확인 중…</span>
+      <span class="meta-badge" id="metaAuto">자동 갱신: 확인 중…</span>
+    </div>
+
+    <details class="details-how">
+      <summary>이 페이지는 데이터를 어떻게 지키나요?</summary>
+      <div class="how-body">
+        <ul>
+          <li><strong>검색어·파일·붙여넣은 텍스트</strong>는 브라우저 메모리 안에서만 처리됩니다. 서버·분석 도구로 보내는 코드가 없습니다.</li>
+          <li>네트워크 요청은 <strong>같은 저장소의 정적 파일 <code>data/laws.json</code>을 GET으로 읽는 것 하나뿐</strong>입니다(입력값 없음). 오프라인에서는 내장 스냅샷을 씁니다.</li>
+          <li>외부 CDN·폰트 링크·스크립트·이미지·광고·추적 도구가 <strong>0개</strong>입니다.</li>
+          <li>점검 결과는 저장되지 않으며, 새로고침·탭 종료 시 사라집니다. 브라우저에는 테마 설정만 저장됩니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <nav class="tabs" role="tablist" aria-label="주요 기능">
+      <button type="button" class="tab-btn" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="true" data-tab="search">🔎 빠른 검색 &amp; 판정</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan">📄 로컬 파일 업로드 점검</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-laws" aria-controls="panel-laws" aria-selected="false" data-tab="laws">📚 최신 법령·고시 자료실</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" data-tab="review">🤝 협업 &amp; 검토 요청 <span class="tab-count" id="reviewCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= TAB 1 ================= -->
+  <section class="panel" id="panel-search" role="tabpanel" aria-labelledby="tab-search">
+    <div class="panel-head">
+      <h2>빠른 검색 &amp; 판정</h2>
+      <p>키워드나 질문을 입력하면 관련 항목을 찾아 <strong>🔴 위험 / 🟡 확인 / 🟢 안전</strong> 판정과 근거 법조항, 바로 해야 할 조치를 보여 줍니다. 검색어는 브라우저 밖으로 나가지 않습니다.</p>
+    </div>
+
+    <div class="search-bar">
+      <span class="search-ico" aria-hidden="true">🔎</span>
+      <input type="search" id="searchInput" autocomplete="off" spellcheck="false"
+             placeholder="예: 주민번호, AI 영상, CCTV, 마케팅 동의, 국외이전, 위탁, 파기, 유출, 설문, 만 14세 미만…"
+             aria-label="점검 항목 검색">
+      <button type="button" class="search-clear" id="searchClear">지우기</button>
+    </div>
+
+    <div class="chip-row" aria-label="빠른 키워드">
+      <span class="chip-label">빠른 키워드</span>
+      <button type="button" class="chip chip-quick" data-q="주민번호">주민번호</button>
+      <button type="button" class="chip chip-quick" data-q="AI 영상">AI 영상</button>
+      <button type="button" class="chip chip-quick" data-q="CCTV">CCTV</button>
+      <button type="button" class="chip chip-quick" data-q="마케팅 동의">마케팅 동의</button>
+      <button type="button" class="chip chip-quick" data-q="국외이전">국외이전</button>
+      <button type="button" class="chip chip-quick" data-q="위탁">위탁</button>
+      <button type="button" class="chip chip-quick" data-q="파기">파기</button>
+      <button type="button" class="chip chip-quick" data-q="유출">유출</button>
+      <button type="button" class="chip chip-quick" data-q="설문">설문</button>
+      <button type="button" class="chip chip-quick" data-q="만14세">만 14세 미만</button>
+      <button type="button" class="chip chip-quick" data-q="주유소">주유소·매장</button>
+      <button type="button" class="chip chip-quick" data-q="가명정보">가명정보</button>
+      <button type="button" class="chip chip-quick" data-q="접속기록">로그·접속기록</button>
+      <button type="button" class="chip chip-quick" data-q="암호화">암호화</button>
+      <button type="button" class="chip chip-quick" data-q="제3자 제공">제3자 제공</button>
+      <button type="button" class="chip chip-quick" data-q="생체정보">지문·생체정보</button>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="판정 필터">
+      <button type="button" class="filter-btn" data-verdict="all" aria-pressed="true">전체 <span class="n" id="cnt-all"></span></button>
+      <button type="button" class="filter-btn" data-verdict="danger" aria-pressed="false">🔴 위험 <span class="n" id="cnt-danger"></span></button>
+      <button type="button" class="filter-btn" data-verdict="caution" aria-pressed="false">🟡 확인 <span class="n" id="cnt-caution"></span></button>
+      <button type="button" class="filter-btn" data-verdict="safe" aria-pressed="false">🟢 안전 <span class="n" id="cnt-safe"></span></button>
+    </div>
+
+    <div class="legend">
+      <span>🔴 위험 = 요건 없이 하면 위법 소지 · 즉시 중단·조치</span>
+      <span>🟡 확인 = 요건 충족 시 가능 · 조건 확인 필요</span>
+      <span>🟢 안전 = 의무 이행·권리 행사 등 모범 처리</span>
+    </div>
+
+    <div class="result-line" id="resultLine"></div>
+    <div id="searchResults" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="panel hidden" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
+    <div class="panel-head">
+      <h2>로컬 파일 업로드 점검</h2>
+      <p>텍스트 파일을 끌어다 놓거나 선택하면 <strong>브라우저 안에서만</strong> 읽어 개인정보 패턴을 찾습니다. 파일 내용은 어떤 서버로도 전송되지 않습니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="점검할 텍스트 파일 선택 또는 드래그&드롭">
+        <span class="dz-ico" aria-hidden="true">📄</span>
+        <span class="dz-title">여기로 파일을 끌어다 놓거나 클릭해 선택</span>
+        <span class="dz-sub">지원: .txt .csv .md .json .html .xml .log .tsv .yaml .sql .js 등 텍스트 파일<br>UTF-8 우선, 안 되면 EUC-KR로 읽습니다 · 최대 10MB까지 스캔</span>
+        <span class="dz-sub">🔒 파일은 이 브라우저 밖으로 나가지 않습니다</span>
+        <input type="file" id="fileInput" class="sr-only" multiple
+               accept=".txt,.csv,.tsv,.md,.json,.html,.htm,.xml,.log,.yaml,.yml,.ini,.conf,.sql,.js,.css,.rtf,text/*">
+      </div>
+
+      <div class="paste-box">
+        <label for="pasteInput" style="font-size:13.5px;font-weight:800;">텍스트 붙여넣기 점검 <span style="font-weight:500;color:var(--muted);font-size:12px;">(Excel·한글·PDF에서 복사한 본문용)</span></label>
+        <textarea id="pasteInput" spellcheck="false" placeholder="Excel/한글/PDF에서 복사한 본문을 여기에 붙여넣고 아래 ‘붙여넣은 텍스트 점검’ 버튼을 누르세요. 붙여넣은 내용은 전송·저장되지 않습니다."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn" id="scanPasteBtn">붙여넣은 텍스트 점검</button>
+          <button type="button" class="btn ghost" id="loadSampleBtn">샘플 텍스트로 체험</button>
+          <button type="button" class="btn ghost" id="clearAllBtn">결과 지우기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="binaryNotice" class="notice-box hidden" role="status"></div>
+    <div id="scanResult" aria-live="polite"></div>
+
+    <details class="info-box">
+      <summary>탐지 항목과 검증 방식 보기</summary>
+      <table>
+        <thead><tr><th>탐지 항목</th><th>방식</th><th>심각도</th></tr></thead>
+        <tbody>
+          <tr><td>주민등록번호 / 외국인등록번호</td><td>생년월일 유효성 + 13자리 체크섬 검증(7번째 자리 5~8은 외국인등록번호)</td><td>높음</td></tr>
+          <tr><td>신용카드번호</td><td>13~19자리 + Luhn 체크섬 검증</td><td>높음</td></tr>
+          <tr><td>사업자등록번호</td><td>3-2-5 형식 + 체크섬 검증</td><td>낮음</td></tr>
+          <tr><td>운전면허번호 / 여권번호 / 계좌번호</td><td>형식 패턴(2-2-6-2 / 영문 1자+숫자 8자 / 숫자-하이픈 조합)</td><td>중간</td></tr>
+          <tr><td>휴대전화 · 유선 전화</td><td>010 등 휴대전화·지역번호 패턴</td><td>낮음</td></tr>
+          <tr><td>이메일 주소</td><td>이메일 형식 패턴</td><td>낮음</td></tr>
+          <tr><td>위험 키워드</td><td>비밀번호·민감정보·건강정보·고유식별정보·제3자 제공·국외이전·생체정보·CCTV·유출 등</td><td>낮음</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:8px 0 0;">미리보기는 <strong>앞 2자·뒤 2자 외 마스킹</strong>되며 원문 문맥은 표시하지 않습니다. 정규식·체크섬 기반이므로 오탐·미탐이 있을 수 있습니다.</p>
+    </details>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section class="panel hidden" id="panel-laws" role="tabpanel" aria-labelledby="tab-laws">
+    <div class="panel-head">
+      <h2>최신 법령·고시 자료실</h2>
+      <p>개인정보보호위원회와 국가법령정보센터의 공식 자료를 카드로 정리했습니다. 최신 소식 목록은 매일 09:00(KST) 자동 갱신됩니다.</p>
+    </div>
+
+    <div class="laws-meta" id="lawsMeta"></div>
+
+    <div class="section-title">📌 핵심 법령 · 고시 · 안내서 <small>직접 정리한 요약 카드 (기준 2026-12-23)</small></div>
+    <div id="lawItems"></div>
+
+    <div class="section-title">📰 개인정보보호위원회 최신 소식 <small>보도자료 · 고시·훈령 · 안내서 게시판 자동 수집</small></div>
+    <div class="chip-row" role="group" aria-label="게시판 필터" id="feedFilters">
+      <button type="button" class="chip" data-board="all" aria-pressed="true">전체</button>
+      <button type="button" class="chip" data-board="보도자료" aria-pressed="false">보도자료</button>
+      <button type="button" class="chip" data-board="고시·훈령" aria-pressed="false">고시·훈령</button>
+      <button type="button" class="chip" data-board="안내서" aria-pressed="false">안내서</button>
+    </div>
+    <div class="feed-list" id="feedList" style="margin-top:10px;"></div>
+
+    <div class="section-title">🔗 공식 원문 바로가기</div>
+    <div class="law-links" id="officialLinks"></div>
+  </section>
+
+  <!-- ================= TAB 4 ================= -->
+  <section class="panel hidden" id="panel-review" role="tabpanel" aria-labelledby="tab-review">
+    <div class="panel-head">
+      <h2>협업 &amp; 검토 요청 템플릿</h2>
+      <p>탭 1에서 담은 항목과 탭 2의 점검 요약(<strong>건수·유형만</strong>)으로 검토 요청 문구를 자동 생성합니다. 원문 개인정보와 파일명은 포함되지 않습니다.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-box">
+        <h3>① 담은 항목 <span style="font-weight:500;font-size:12px;color:var(--muted);">(탭 1에서 ‘검토 요청에 담기’)</span></h3>
+        <div class="pill-list" id="selectedList"></div>
+        <h3 style="margin-top:16px;">② 로컬 점검 요약 <span style="font-weight:500;font-size:12px;color:var(--muted);">(탭 2 · 건수·유형만)</span></h3>
+        <div class="pill-list" id="scanSummaryList"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn ghost small" id="clearSelectionBtn">담은 내용 비우기</button>
+        </div>
+
+        <div class="issue-guide">
+          <h4>GitHub Issues로 넘기기</h4>
+          <ol>
+            <li>저장소의 <strong>Issues</strong> 탭 → <strong>New issue</strong> 클릭</li>
+            <li><strong>“개인정보 검토 요청”</strong> 양식 선택</li>
+            <li>오른쪽 문구를 복사해 해당 칸에 붙여 넣기 (양식 항목에 맞춰 정리)</li>
+            <li>원문 개인정보·파일 첨부 금지 체크박스를 확인하고 등록</li>
+          </ol>
+          <p class="warn-line" style="margin:8px 0 0;">⚠️ 이슈·댓글·첨부파일에는 실제 개인정보 원문과 회사 내부 파일을 절대 올리지 마세요.</p>
+        </div>
+      </div>
+
+      <div class="review-box">
+        <h3>③ 검토 요청 문구</h3>
+        <textarea id="reviewText" spellcheck="false" aria-label="검토 요청 문구"></textarea>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn" id="copyReviewBtn">📋 복사하기</button>
+          <button type="button" class="btn ghost" id="refreshReviewBtn">↻ 다시 생성</button>
+        </div>
+        <p class="load-note">복사한 문구에는 항목명·법조항·건수만 들어갑니다. 붙여넣기 전에 한 번 더 확인해 주세요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>면책:</strong> 이 보드는 일반적인 안내를 위한 참고 도구이며 법률 자문이 아닙니다. 최종 판단은 개인정보보호위원회(<a href="https://pipc.go.kr" target="_blank" rel="noopener noreferrer">pipc.go.kr</a>)·국가법령정보센터(<a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">law.go.kr</a>)의 공식 원문과 담당 부서 검토를 따르세요.</p>
+  <p><strong>처리 방식:</strong> 100% 클라이언트 사이드 정적 페이지 · 외부 CDN·광고·분석 도구 없음 · 네트워크 요청은 같은 저장소의 <code>data/laws.json</code> GET 1건뿐(오프라인 시 내장 스냅샷 사용).</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+   * 데이터 1 — 빠른 검색 & 판정 항목 (31개)
+   * ============================================================ */
+  var ITEMS = [
+    {
+      id:'rrn', title:'주민등록번호 수집·처리', cat:'고유식별정보', verdict:'danger',
+      keys:['주민번호','주민등록번호','주민','resident','rrn','주민번호 수집','주민번호 암호화'],
+      laws:['개인정보 보호법 제24조의2','개인정보의 안전성 확보조치 기준 제7조'],
+      why:'주민등록번호는 원칙적으로 처리할 수 없고, 법률·대통령령 등에서 요구·허용하거나 급박한 이익·보호위원회 고시 사유에 해당할 때만 예외적으로 허용됩니다(제24조의2①). 인터넷 회원가입 단계에서는 주민등록번호 없이도 가입할 수 있는 방법을 제공해야 하며(③), 처리하는 경우 반드시 암호화해 보관해야 합니다(②).',
+      actions:[
+        '법령 근거 조항(제24조의2① 1~3호) 확인 — 근거가 없으면 수집 항목에서 삭제하고 대체 수단(본인확인 연계정보 등)으로 전환',
+        '인터넷 회원가입에서 주민등록번호 없는 가입 경로 제공(제24조의2③)',
+        '저장 시 암호화 적용(제24조의2②, 안전성 확보조치 기준 제7조②)',
+        '열람 권한 최소화 및 접속기록 점검(고시 제8조)'
+      ],
+      note:'2026.9.11 시행 개정법에서 ’유출등’ 표현이 정비됐고 암호화 의무는 유지됩니다.'
+    },
+    {
+      id:'uid', title:'외국인등록번호·여권번호·운전면허번호', cat:'고유식별정보', verdict:'caution',
+      keys:['고유식별정보','외국인등록번호','여권번호','여권','운전면허','운전면허번호','면허번호','외국인'],
+      laws:['개인정보 보호법 제24조','개인정보 보호법 시행령 제19조','개인정보의 안전성 확보조치 기준 제7조'],
+      why:'주민등록번호·여권번호·운전면허번호·외국인등록번호는 ’고유식별정보’로, 별도 동의를 받거나 법령에서 구체적으로 요구·허용하는 경우에만 처리할 수 있습니다(제24조①). 처리할 때는 암호화 등 안전성 확보조치가 필요합니다.',
+      actions:[
+        '법령 근거 또는 다른 동의와 구분한 별도 동의 확보',
+        '수집 최소화 — 신분확인 목적이면 가능한 대체 수단 검토',
+        '암호화 저장 및 접근권한 통제(고시 제7조②)',
+        '보유기간 경과 즉시 파기(제21조)'
+      ]
+    },
+    {
+      id:'sensitive', title:'민감정보(건강·전과·유전·정치·종교·인종 등)', cat:'민감정보', verdict:'danger',
+      keys:['민감정보','건강정보','병력','진단','장애','전과','범죄경력','유전정보','정치','종교','노동조합','성생활','인종','민족'],
+      laws:['개인정보 보호법 제23조','개인정보 보호법 시행령 제18조'],
+      why:'민감정보는 원칙적으로 처리할 수 없으며, 다른 개인정보 동의와 ’별도’ 동의를 받거나 법령이 요구·허용하는 경우에만 예외적으로 처리할 수 있습니다(제23조①). 법 제15조·제17조 요건을 충족해도 제23조 예외에 해당하지 않으면 처리할 수 없습니다.',
+      actions:[
+        '처리 필요성 재검토 — 불필요하면 수집·보관 중단',
+        '별도 동의(구분된 동의) 또는 법령 근거 확인',
+        '제23조② 안전성 확보조치(암호화·접근통제) 적용',
+        '공개 서비스에서 민감정보가 공개될 수 있는 경우 사전에 고지하고 비공개 선택 방법 제공(제23조③)'
+      ]
+    },
+    {
+      id:'biometric', title:'지문·얼굴·홍채 등 생체정보', cat:'민감정보', verdict:'caution',
+      keys:['생체정보','생체인식','지문','얼굴인식','안면','홍채','정맥','생체인증','얼굴'],
+      laws:['개인정보 보호법 제23조','개인정보 보호법 시행령 제18조제3호','개인정보의 안전성 확보조치 기준 제7조'],
+      why:'신체적·생리적·행동적 특징을 특정 개인을 알아볼 목적으로 기술적 수단을 통해 생성한 정보(얼굴인식 특징정보, 지문, 홍채 등)는 민감정보에 해당할 수 있어 별도 동의 또는 법령 근거가 필요합니다(시행령 제18조③). 사진·안면 영상 자체가 아니라 ’인식용 특징정보’를 생성할 때 민감정보로 판단되며, 암호화 저장이 필요합니다(고시 제7조②).',
+      actions:[
+        '본인확인 외 목적 사용 금지',
+        '별도 동의 또는 법령 근거 확인',
+        '생체인식정보 암호화 저장 및 특징정보 최소 보관',
+        '비밀번호·PIN 등 대체 인증수단 제공'
+      ]
+    },
+    {
+      id:'third-party', title:'제3자 제공 (동의 없는 제공)', cat:'제3자 제공', verdict:'danger',
+      keys:['제3자','제3자 제공','제3자제공','제공','공유','협력사 제공'],
+      laws:['개인정보 보호법 제17조','개인정보 보호법 제18조'],
+      why:'개인정보를 제3자에게 제공하려면 정보주체의 동의를 받거나 법령 등 적법 근거가 있어야 합니다(제17조①). 동의를 받을 때는 제공받는 자, 이용 목적, 제공 항목, 보유·이용 기간, 거부 권리와 불이익을 미리 알려야 하며, 변경 시 다시 동의를 받아야 합니다(제17조②). 수집 목적과 합리적으로 관련된 범위에서는 예외가 인정될 수 있으나 요건이 엄격합니다(제17조④).',
+      actions:[
+        '제공 근거(동의/법령) 확인 후 근거 없는 제공 중단',
+        '제공받는 자·목적·항목·기간·거부권 고지 및 구분 동의 받기',
+        '개인정보 처리방침의 제3자 제공 항목 갱신',
+        '제공 내역(제공받는 자·일자·항목) 기록 관리'
+      ]
+    },
+    {
+      id:'purpose', title:'목적 외 이용·제공', cat:'수집·이용', verdict:'danger',
+      keys:['목적외','목적 외','목적외이용','다른 목적','용도 변경','목적 외 이용'],
+      laws:['개인정보 보호법 제18조','개인정보 보호법 제16조'],
+      why:'수집·이용 목적 범위를 넘어 이용하거나 제3자에게 제공하는 것은 원칙적으로 금지입니다(제18조①). 법령 근거, 공공기관의 소관 업무, 급박한 이익 등 예외 사유에 해당할 때만 예외적으로 가능하며, 이 경우에도 고지와 보호조치가 필요합니다.',
+      actions:[
+        '당초 수집 목적과 다른 이용 여부 점검',
+        '새 목적이라면 별도 동의 또는 법적 근거 확보',
+        '목적 외 제공 시 제공받는 자에 이용 제한·안전조치 요청(제18조⑤)',
+        '가명정보 처리로 대체 가능한지 검토'
+      ]
+    },
+    {
+      id:'marketing', title:'마케팅 활용 동의(광고성 정보)', cat:'마케팅', verdict:'caution',
+      keys:['마케팅','광고','홍보','판촉','프로모션','뉴스레터','문자광고','카톡광고','스팸','수신동의','수신거부','광고성 정보','마케팅 동의'],
+      laws:['개인정보 보호법 제22조제1항제7호','정보통신망법 제50조'],
+      why:'재화·서비스의 홍보·판매 권유를 위한 개인정보 처리 동의는 다른 동의와 구분해 받아야 합니다(개인정보 보호법 제22조①7호). 문자·이메일·앱푸시 등으로 영리목적 광고성 정보를 보내려면 수신자의 명시적 사전 동의가 필요하고, 오후 9시~오전 8시에는 별도 사전 동의가 필요합니다(정보통신망법 제50조①·③). 수신거부·철회 시 즉시 중단해야 합니다.',
+      actions:[
+        '마케팅 동의를 필수 동의와 분리(선택 동의)',
+        '광고성 정보에 전송자 명칭·연락처와 수신거부 방법 표시(정보통신망법 제50조④)',
+        '야간(21:00~08:00) 전송은 별도 동의 확인(제50조③)',
+        '동의 받은 시점·내용 기록 보관 및 주기적 재확인(제50조⑧)'
+      ]
+    },
+    {
+      id:'bundled', title:'포괄 동의·선택 동의 강제', cat:'아동·동의', verdict:'danger',
+      keys:['포괄동의','일괄동의','전체동의','강제동의','필수동의','선택동의','동의 거부','이용약관'],
+      laws:['개인정보 보호법 제22조제1항·제5항'],
+      why:'동의 사항은 구분해 각각 동의를 받아야 하고(제22조①), 선택적으로 동의할 수 있는 사항을 동의하지 않았다는 이유로 재화·서비스 제공을 거부할 수 없습니다(⑤). ’전체 동의’ 한 번으로 몰아 받는 형태는 위험합니다.',
+      actions:[
+        '수집·이용 / 제3자 제공 / 마케팅 / 민감정보 동의를 각각 분리',
+        '필수·선택 구분 표시',
+        '선택 동의 미동의 시에도 서비스 제공',
+        '동의 철회 방법 명시(제37조)'
+      ]
+    },
+    {
+      id:'child', title:'만 14세 미만 아동(어린이) 개인정보', cat:'아동·동의', verdict:'danger',
+      keys:['어린이','아동','만14세','만 14세','14세','미성년','법정대리인','부모동의','초등학생','아동 개인정보'],
+      laws:['개인정보 보호법 제22조의2','개인정보 보호법 제38조제2항'],
+      why:'만 14세 미만 아동의 개인정보를 처리하기 위해 동의를 받아야 할 때는 법정대리인의 동의를 받고, 법정대리인이 동의하였는지 확인해야 합니다(제22조의2①). 아동에게 고지할 때는 이해하기 쉬운 양식과 명확하고 알기 쉬운 언어를 사용해야 합니다(③).',
+      actions:[
+        '법정대리인 동의 절차와 동의 확인(본인확인) 방법 마련',
+        '동의 확인에 필요한 최소한의 정보만 아동에게서 직접 수집 가능(②)',
+        '아동이 이해하기 쉬운 고지문 작성(③)',
+        '법정대리인의 열람·정정 요구 창구 마련(제38조②)'
+      ]
+    },
+    {
+      id:'survey', title:'설문조사 개인정보 수집', cat:'수집·이용', verdict:'caution',
+      keys:['설문','설문조사','앙케이트','서베이','경품','이벤트','응모','추첨','리서치'],
+      laws:['개인정보 보호법 제15조','개인정보 보호법 제22조','개인정보 보호법 제21조','정보통신망법 제50조'],
+      why:'설문 응답에 이름·연락처·소속 등 개인정보가 포함되면 수집·이용 동의(또는 적법 근거)가 필요하고, 동의 받는 사항은 구분해 표시해야 합니다(제15조, 제22조). 경품·이벤트용으로 모은 정보도 목적 달성 후 지체 없이 파기해야 하며, 마케팅 활용은 별도 동의가 필요합니다.',
+      actions:[
+        '설문 목적·항목·보유기간 고지 및 동의 받기',
+        '필수/선택 문항 구분, 주민등록번호 등 고유식별정보 요구 금지',
+        '마케팅 활용은 별도 선택 동의',
+        '종료 후 파기 일정·담당자 지정(제21조)'
+      ]
+    },
+    {
+      id:'offline', title:'주유소·매장 등 오프라인 경품 응모(현장 수집)', cat:'수집·이용', verdict:'caution',
+      keys:['주유소','매장','오프라인','현장','종이','응모권','종이 설문','리플릿','방문','매장 이벤트'],
+      laws:['개인정보 보호법 제15조','개인정보 보호법 제22조제2항','개인정보 보호법 제21조','정보통신망법 제50조'],
+      why:'매장·주유소에서 종이 응모권 등으로 개인정보를 수집할 때도 동의 근거가 필요하고, 서면(전자문서 포함) 동의는 중요한 내용을 보기 쉽게 표시해야 합니다(제22조②). 응모함에 넣은 응모권은 분실·훼손 위험이 있어 보관·파기 관리가 중요합니다.',
+      actions:[
+        '응모권에 수집·이용 목적, 항목, 보유기간, 거부권 표시',
+        '마케팅 활용 동의는 별도 체크',
+        '응모함 잠금 보관 및 이동 시 명단 관리',
+        '이벤트 종료 후 파기 계획 수립(제21조)'
+      ]
+    },
+    {
+      id:'cctv', title:'CCTV·고정형 영상정보처리기기', cat:'영상정보', verdict:'caution',
+      keys:['cctv','씨씨티비','영상정보','영상정보처리기기','감시카메라','고정형','방범카메라','카메라'],
+      laws:['개인정보 보호법 제25조','개인정보 보호법 시행령'],
+      why:'공개된 장소에 고정형 CCTV를 설치·운영하려면 법령 허용, 범죄 예방·수사, 시설 안전·관리, 교통단속 등 예외 사유에 해당해야 합니다(제25조①). 목욕실·화장실·탈의실 등 사생활을 현저히 침해할 우려가 있는 장소 내부는 설치 금지이며(②), 안내판 설치(④), 목적 외 조작·녹음 금지(⑤), 운영·관리 방침 마련(⑦)이 필요합니다.',
+      actions:[
+        '설치 목적·장소, 촬영 범위·시간, 관리책임자 연락처가 담긴 안내판 설치',
+        '촬영 범위 최소화, 사생활 공간 비춤 금지',
+        '녹음 기능 미사용 확인',
+        '영상정보처리기기 운영·관리 방침 수립·공개 및 보관기간 경과 후 파기'
+      ]
+    },
+    {
+      id:'mobilevideo', title:'이동형 영상기기(블랙박스·바디캠·스마트 글래스)', cat:'영상정보', verdict:'caution',
+      keys:['이동형','블랙박스','바디캠','액션캠','스마트글래스','스마트 글래스','안경카메라','촬영','이동형 영상'],
+      laws:['개인정보 보호법 제25조의2','스마트 글래스 개인정보 보호 안내서(2026.12)'],
+      why:'업무 목적으로 이동형 영상정보처리기기로 공개된 장소를 촬영하려면 제15조 적법 근거가 있거나, 촬영 사실을 명확히 표시했음에도 거부 의사를 밝히지 않은 경우 등에 한해 가능합니다(제25조의2①). 사생활 침해 우려 장소 촬영은 금지(②), 불빛·소리·안내판 등 촬영 사실 표시 의무(③)가 있습니다. 스마트 글래스도 같은 기준이 적용될 수 있습니다.',
+      actions:[
+        '촬영 목적·범위 최소화, 불빛·소리 등으로 촬영 사실 표시',
+        '사생활 장소 촬영 금지',
+        '촬영 영상 보관 기간·파기·반출 규칙 마련',
+        '스마트 글래스 도입 시 개인정보위 안내서(2026.12) 기준으로 점검'
+      ]
+    },
+    {
+      id:'overseas', title:'국외 이전(해외 서버·클라우드·SaaS)', cat:'위탁·국외이전', verdict:'caution',
+      keys:['국외이전','국외 이전','해외','클라우드','aws','azure','saas','국외 서버','외국','이전','해외 이전'],
+      laws:['개인정보 보호법 제28조의8','개인정보 보호법 시행령 제29조의10·제31조'],
+      why:'개인정보를 국외로 제공·처리위탁·보관(해외에서 조회하는 경우 포함)하려면 별도 동의, 법률·조약, 계약 이행을 위한 처리위탁·보관(처리방침 공개 또는 고지), 인증 사업자, 보호수준 동등성 인정 중 하나의 요건을 갖춰야 합니다(제28조의8①). 동의를 받을 때는 이전 항목·국가·시기·방법, 이전받는 자, 이용 목적·보유기간, 거부 방법·효과를 미리 알려야 합니다(②).',
+      actions:[
+        '이전 국가·이전받는 자·목적·항목·보유기간 확인',
+        '요건(별도 동의 / 계약 이행 / 인증 등)과 근거 서류 확보',
+        '개인정보 처리방침에 국외 이전 근거·사항 공개(시행령 제31조①2)',
+        '국외에서 제3국으로 재이전되는지 확인(제28조의11)'
+      ]
+    },
+    {
+      id:'entrust', title:'업무 위탁(수탁사·외주·용역)', cat:'위탁·국외이전', verdict:'caution',
+      keys:['위탁','수탁','수탁사','위수탁','외주','용역','아웃소싱','협력업체','수탁자'],
+      laws:['개인정보 보호법 제26조'],
+      why:'개인정보 처리 업무를 위탁하려면 목적 외 처리 금지, 기술적·관리적 보호조치, 안전관리 사항이 포함된 문서(계약)로 위탁해야 합니다(제26조①). 위탁 내용과 수탁자를 공개해야 하고(②), 수탁자 교육·점검·감독 의무(④), 재위탁 시 위탁자 동의(⑥)가 필요합니다.',
+      actions:[
+        '위탁 계약서에 보호조치·목적 외 금지·재위탁 제한 조항 포함',
+        '수탁자 목록 공개(개인정보 처리방침의 위탁 항목)',
+        '정기 점검·교육 실시 및 기록 보관',
+        '재위탁 시 사전 동의 및 재점검'
+      ]
+    },
+    {
+      id:'destroy', title:'개인정보 파기', cat:'파기', verdict:'safe',
+      keys:['파기','삭제','폐기','보유기간','소멸','복구','파기 방법'],
+      laws:['개인정보 보호법 제21조','개인정보 보호법 시행령'],
+      why:'보유기간 경과, 처리 목적 달성, 가명정보 처리 기간 경과 등 개인정보가 불필요하게 되었을 때는 지체 없이 파기해야 합니다(제21조①). 복구·재생되지 않도록 조치(②), 다른 법령에 따라 보존해야 하는 경우에는 다른 개인정보와 분리해 저장·관리(③)해야 합니다. 파기는 의무이자 안전한 처리의 기본입니다.',
+      actions:[
+        '보유기간 만료·목적 달성 시 즉시 파기',
+        '파기 방법(복구 불가능한 삭제·파쇄)과 기록 남기기',
+        '법령 보존 대상은 분리 저장·접근 제한',
+        '파기 기록(일시·항목·담당자) 보관'
+      ]
+    },
+    {
+      id:'breach', title:'개인정보 유출 통지·신고 (72시간)', cat:'유출·대응', verdict:'danger',
+      keys:['유출','유출사고','해킹','랜섬웨어','사고','통지','신고','72시간','침해사고','유출 통지'],
+      laws:['개인정보 보호법 제34조','개인정보 보호법 시행령 제39조·제39조의2·제39조의3·제40조'],
+      why:'유출등(분실·도난·유출·위조·변조·훼손)이 되었음을 알게 되면 지체 없이 정보주체에게 통지하고(제34조①), 대상·규모에 따라 보호위원회에 신고해야 합니다. 시행령상 통지·신고는 알게 된 때부터 72시간 이내에 해야 하며(시행령 제39조·제40조), 2026.9.11 개정으로 유출 가능성 통지제(제34조②, 시행령 제39조의2·제39조의3)가 도입됐습니다. 1천명 이상, 민감정보·고유식별정보, 외부 불법접근에 의한 유출은 신고 대상입니다(시행령 제40조①).',
+      actions:[
+        '유출 인지 시각·경위 기록 및 72시간 기한 관리',
+        '정보주체 통지(항목, 시점·경위, 피해 최소화 방법, 대응조치·피해구제절차, 담당부서, 손해배상·분쟁조정 등 권리 행사 방법)',
+        '신고 대상 여부 확인 후 72시간 내 보호위원회·한국인터넷진흥원 신고',
+        '불법 접근·불법 거래 정황 등 유출 가능성이 높다고 판단되면 가능성 통지 검토',
+        '재발 방지 조치 및 기록 보관'
+      ],
+      note:'2026.9.11 시행 개정: 손해배상·분쟁조정 등 권리행사 방법 통지 추가, 위조·변조·훼손도 유출등에 포함.'
+    },
+    {
+      id:'logs', title:'로그·접속기록 보관', cat:'안전성 확보', verdict:'caution',
+      keys:['로그','접속기록','감사로그','접속일시','이력','기록','모니터링','로그 보관'],
+      laws:['개인정보 보호법 제29조','개인정보의 안전성 확보조치 기준 제8조'],
+      why:'개인정보처리시스템 접속기록은 1년 이상 보관해야 하며, 5만명 이상 정보주체 처리, 고유식별정보·민감정보 처리, 기간통신사업자에 해당하면 2년 이상 보관해야 합니다(고시 제8조①). 접속기록 및 다운로드 내역을 확인·점검하는 절차를 내부 관리계획으로 정해 시행하고(②), 위·변조·도난·분실되지 않도록 안전하게 보관해야 합니다(③).',
+      actions:[
+        '접속기록 1년(대상 시 2년) 이상 보관 설정',
+        '접속기록·다운로드 내역 정기 점검 및 사후조치 절차 문서화',
+        '로그 위·변조 방지(분리 저장·백업)',
+        '권한 없는 접근·비정상 조회 탐지'
+      ]
+    },
+    {
+      id:'encrypt', title:'암호화·안전성 확보조치', cat:'안전성 확보', verdict:'safe',
+      keys:['암호화','해시','일방향','tls','ssl','비밀번호 저장','안전성 확보조치','안전조치','접근통제','접근권한','안전성'],
+      laws:['개인정보 보호법 제29조','개인정보 보호법 시행령 제30조','개인정보의 안전성 확보조치 기준 제6조·제7조'],
+      why:'개인정보처리자는 내부 관리계획 수립, 접근권한 제한·접근통제, 암호화, 접속기록 보관, 악성프로그램 방지, 물리적 안전조치 등을 해야 합니다(제29조, 시행령 제30조①). 비밀번호는 일방향 암호화, 주민등록번호·여권번호·운전면허번호·외국인등록번호·신용카드번호·계좌번호·생체인식정보는 안전한 암호화 알고리즘으로 저장해야 합니다(고시 제7조②). 제대로 적용하면 위험을 크게 낮출 수 있습니다.',
+      actions:[
+        '비밀번호 일방향 해시 저장, 인증정보 암호화',
+        '고유식별정보·신용카드번호·계좌번호·생체정보 암호화 저장',
+        '구간 암호화(TLS) 적용 및 키 관리 절차 수립',
+        '최소 권한 원칙 적용·주기적 권한 검토',
+        '개인정보의 안전성 확보조치 기준 안내서(2026.11)로 자체 점검'
+      ]
+    },
+    {
+      id:'pseudonym', title:'가명정보 처리·결합', cat:'가명정보', verdict:'caution',
+      keys:['가명정보','가명처리','익명','익명화','결합','통계','연구','데이터결합','재식별','가명'],
+      laws:['개인정보 보호법 제28조의2~제28조의5','개인정보 보호법 제58조의2'],
+      why:'통계작성, 과학적 연구, 공익적 기록보존 등의 목적이면 정보주체의 동의 없이 가명정보를 처리할 수 있습니다(제28조의2①). 다만 원래 상태로 복원하기 위한 추가 정보는 별도로 분리 보관해야 하고(제28조의4①), 재식별 목적의 처리는 금지됩니다(제28조의5). 서로 다른 처리자 간 결합은 지정 전문기관이 수행하며, 반출 시 승인이 필요합니다(제28조의3).',
+      actions:[
+        '목적(통계·연구·공익적 기록보존)과 가명처리 적정성 확인',
+        '추가 정보 분리 보관·암호화, 재식별 금지',
+        '처리 내용·결과 기록 작성 및 파기 후 3년 이상 보관(제28조의4③)',
+        '결합은 전문기관을 통해 진행하고 반출 승인 확인'
+      ]
+    },
+    {
+      id:'ai-training', title:'AI 학습·AI 서비스에 개인정보 활용', cat:'신기술(AI)', verdict:'caution',
+      keys:['ai','인공지능','학습','모델','챗봇','생성형','ai 학습','프롬프트','llm'],
+      laws:['개인정보 보호법 제15조·제17조·제28조의2','인공지능기본법 제31조'],
+      why:'AI 모델 학습에 개인정보를 활용하는 것도 당초 수집·이용 목적 범위 내이거나 별도 동의·적법 근거가 필요합니다(제15조·제18조). 외부 AI 서비스에 입력하는 순간 국외 이전·제3자 제공에 해당할 수 있으므로 주의가 필요합니다(제28조의8). 가명처리·삭제 등으로 위험을 낮출 수 있습니다. AI 기본법(2026.1.22 시행)은 고영향·생성형 AI의 사전 고지와 생성물 표시 의무를 규정합니다(제31조).',
+      actions:[
+        '학습 데이터에 개인정보 포함 여부 매핑',
+        '동의 범위·목적 근거 확인, 불필요한 개인정보 제거·가명처리',
+        '외부 AI 서비스 이용 시 국외 이전·제3자 제공 검토(제28조의8)',
+        '생성형 AI 결과물 표시·사전 고지(인공지능기본법 제31조)'
+      ],
+      note:'AI 기본법 투명성 의무는 1년 이상 계도기간 운영 발표(2026.1.21 과기정통부).'
+    },
+    {
+      id:'ai-video', title:'AI 영상·딥페이크 등 생성물', cat:'신기술(AI)', verdict:'caution',
+      keys:['ai 영상','ai video','딥페이크','합성','생성형','가상','페이스스왑','영상 합성','ai 사진','ai 이미지'],
+      laws:['인공지능기본법 제31조','개인정보 보호법 제15조·제17조(초상·음성 = 개인정보)'],
+      why:'실제와 구분하기 어려운 가상의 음향·이미지·영상 결과물을 제공할 때는 AI 시스템으로 생성되었다는 사실을 이용자가 명확히 인식할 수 있는 방식으로 고지·표시해야 합니다(인공지능기본법 제31조③). 생성형 AI 결과물에는 생성 표시 의무(②)가 있고, 고영향·생성형 AI 기반 서비스는 사전 고지가 필요합니다(①). 타인의 얼굴·음성을 활용한 합성물은 별도의 동의·초상권 문제도 생깁니다.',
+      actions:[
+        'AI 생성·편집 사실을 화면·워터마크·문구로 명확히 표시',
+        '서비스 이용 전 AI 기반 운용 사실 고지',
+        '타인 얼굴·음성 사용 시 본인 동의 확보',
+        '성적·사기 등 오용 목적 유통 금지'
+      ],
+      note:'과기정통부 「인공지능 투명성 확보 안내 지침」(2026.1.21) 참고.'
+    },
+    {
+      id:'policy', title:'개인정보 처리방침', cat:'고지·공개', verdict:'caution',
+      keys:['처리방침','개인정보처리방침','개인정보 처리방침','방침','공개','수립'],
+      laws:['개인정보 보호법 제30조','개인정보 보호법 시행령 제31조'],
+      why:'개인정보처리자는 처리 목적, 보유 기간, 제3자 제공, 파기 절차·방법, 위탁, 정보주체의 권리·행사방법, 보호책임자 연락처, 자동 수집 장치(Cookie 등) 등을 포함한 처리방침을 정하고 정보주체가 쉽게 확인할 수 있도록 공개해야 합니다(제30조①·②).',
+      actions:[
+        '필수 기재 항목 빠짐없이 포함(제30조① 각 호)',
+        '홈페이지 등에 지속 게재(시행령 제31조②·③)',
+        '실제 처리와 일치하도록 최신화',
+        '국외 이전·가명정보·민감정보 공개 가능성 항목 확인'
+      ]
+    },
+    {
+      id:'cpo', title:'개인정보 보호책임자(CPO) 지정·신고', cat:'관리체계', verdict:'caution',
+      keys:['cpo','보호책임자','개인정보보호책임자','책임자','지정','신고','이사회','개인정보 보호책임자'],
+      laws:['개인정보 보호법 제30조의3·제31조','개인정보 보호법 시행령 제32조'],
+      why:'개인정보처리자는 개인정보 처리 및 보호 업무를 총괄할 개인정보 보호책임자를 지정해야 합니다(제31조①, 소규모 예외). 2026.9.11 개정으로 사업주·대표자의 최종 책임이 명시됐고(제30조의3), 일정 규모 이상 처리자는 CPO 지정·변경·해제 시 이사회 의결 및 보호위원회 신고 의무가 신설됐습니다(제31조③). 시행령상 대상 기준은 연간 매출액등 1,800억원 초과 등입니다.',
+      actions:[
+        'CPO 지정 및 연락처 공개(처리방침)',
+        '대상 기준 해당 여부 확인(매출액·정보주체 수)',
+        '해당 시 이사회 의결 및 사유 발생일부터 6개월 내 보호위원회 신고',
+        'CPO 권한(전문 인력·예산·보고) 보장(제31조④)'
+      ]
+    },
+    {
+      id:'impact', title:'개인정보 영향평가', cat:'관리체계', verdict:'caution',
+      keys:['영향평가','개인정보 영향평가','평가기관','영향평가 대상'],
+      laws:['개인정보 보호법 제33조','개인정보 보호법 시행령 제35조'],
+      why:'공공기관은 민감정보·고유식별정보 5만명 이상, 연계 50만명 이상, 100만명 이상 개인정보파일을 구축·운영·변경할 때 사전에 개인정보 영향평가를 실시해 보호위원회에 제출해야 합니다(제33조①, 시행령 제35조). 민간도 영향평가를 하도록 노력해야 합니다(제33조⑪).',
+      actions:[
+        '대상 해당 여부 확인(시행령 제35조 각 호)',
+        '시스템 구축·변경 전 영향평가 실시',
+        '보호위원회가 지정한 평가기관에 의뢰',
+        '평가 결과 개선사항 반영 및 기록'
+      ]
+    },
+    {
+      id:'rights', title:'정보주체 권리(열람·정정·삭제·처리정지)', cat:'정보주체 권리', verdict:'safe',
+      keys:['열람','정정','삭제','처리정지','권리','동의철회','이의제기','요구','열람 요구'],
+      laws:['개인정보 보호법 제35조~제38조','개인정보 보호법 제37조'],
+      why:'정보주체는 자신의 개인정보 열람, 정정·삭제, 처리정지 요구, 동의 철회 권리를 가지며, 처리자는 정해진 기간 내에 응해야 합니다(제35조~제37조). 정정·삭제 요구를 받으면 지체 없이 조치하고 결과를 알려야 하며, 삭제 시 복구·재생되지 않도록 조치해야 합니다(제36조②·③).',
+      actions:[
+        '열람·정정·삭제·처리정지 창구를 쉽게 안내(제38조④)',
+        '요구 접수 후 기간 내 처리·통지, 거절 시 사유 고지',
+        '동의 철회 시 지체 없이 파기(제37조③)',
+        '대리인 권리행사 절차 마련(제38조①)'
+      ]
+    },
+    {
+      id:'transfer', title:'개인정보 전송요구권(본인전송요구)', cat:'정보주체 권리', verdict:'safe',
+      keys:['전송요구','전송요구권','본인전송','마이데이터','내 데이터','데이터 이동','전송 요구'],
+      laws:['개인정보 보호법 제35조의2'],
+      why:'정보주체는 개인정보처리자에게 자신에 관한 개인정보의 전송을 요구할 수 있습니다(제35조의2①·②). 대상·요건은 법과 시행령이 정하며, 2027년 2월부터 민간 전 분야로 본격 시행될 예정입니다(2026.12.7 개인정보위 보도자료). 요구를 받은 처리자는 합리적 범위에서 기계 판독 가능한 형태로 전송해야 합니다(③).',
+      actions:[
+        '전송요구 대응 창구·절차 마련',
+        '대상 개인정보 범위·본인확인 방법 정리',
+        '기술적 전송 방식(API·다운로드)과 수수료 기준 확인',
+        '2027년 2월 시행 전 시행령 기준 점검'
+      ],
+      note:'시행 시기·세부 기준은 개인정보위 보도자료(2026.12.7)와 시행령을 확인하세요.'
+    },
+    {
+      id:'collect', title:'수집·이용 동의 (목적·항목·보유기간 고지)', cat:'수집·이용', verdict:'caution',
+      keys:['수집','이용','동의','수집이용','개인정보 수집','최소수집','고지','수집·이용'],
+      laws:['개인정보 보호법 제15조','개인정보 보호법 제22조','개인정보 보호법 제3조'],
+      why:'개인정보를 수집·이용하려면 정보주체의 동의, 법률·법령상 의무, 공공기관 소관 업무, 계약 체결·이행, 급박한 이익, 정당한 이익 중 하나의 근거가 필요합니다(제15조①). 동의를 받을 때는 목적·항목·보유기간·거부권(및 불이익)을 알려야 하고, 처리 목적에 필요한 최소한의 개인정보만 수집해야 합니다(제3조, 제16조).',
+      actions:[
+        '항목별 수집 근거 정리(동의/법령/계약 등)',
+        '수집·이용 목적, 항목, 보유·이용 기간, 거부권 고지',
+        '필요한 최소 항목만 수집 — 과도한 수집 항목 삭제',
+        '동의 없이 처리하는 항목은 별도 안내(제22조③)'
+      ]
+    },
+    {
+      id:'contact', title:'이메일·휴대전화번호 등 연락처 수집', cat:'수집·이용', verdict:'caution',
+      keys:['이메일','휴대전화','전화번호','연락처','이메일주소','010','주소','연락처 수집'],
+      laws:['개인정보 보호법 제15조','개인정보 보호법 제21조','정보통신망법 제50조'],
+      why:'이메일·휴대전화번호·주소 등은 일반 개인정보로, 수집·이용 근거(동의 등)와 고지가 필요하고 목적 달성 후 파기해야 합니다. 마케팅에 활용하려면 별도 동의가 필요하며, 광고성 정보 전송 시에는 정보통신망법 제50조 요건을 지켜야 합니다.',
+      actions:[
+        '수집 목적·보유기간 명시 및 동의 확보',
+        '마케팅 활용은 별도 동의',
+        '목록 암호화·접근권한 제한',
+        '보유기간 경과 시 파기'
+      ]
+    },
+    {
+      id:'payment', title:'계좌번호·신용카드번호 등 결제정보', cat:'안전성 확보', verdict:'caution',
+      keys:['계좌번호','계좌','카드번호','신용카드','카드','결제','정산','입금'],
+      laws:['개인정보의 안전성 확보조치 기준 제7조제2항','개인정보 보호법 제15조·제29조'],
+      why:'신용카드번호와 계좌번호는 안전한 암호화 알고리즘으로 저장해야 하는 정보입니다(고시 제7조②). 수집·이용 근거를 갖추고 결제 목적 외 사용을 금지해야 하며, 카드사·PG를 통한 대행 시 위탁 관리도 필요합니다. 카드번호 전체·유효기간·CVC를 함께 저장하면 추가 위험이 큽니다.',
+      actions:[
+        '암호화 저장 및 마스킹 표시',
+        '결제 목적 외 사용 금지·접근권한 최소화',
+        'PG 위탁 시 계약·공개·감독(제26조)',
+        '보유기간 경과·목적 달성 시 파기'
+      ]
+    },
+    {
+      id:'penalty', title:'과징금·징벌적 제재(2026.9.11 시행)', cat:'제재', verdict:'danger',
+      keys:['과징금','제재','벌칙','처벌','매출액 10%','징벌적','과태료','제재 수준'],
+      laws:['개인정보 보호법 제64조의2','개인정보 보호법 제75조'],
+      why:'2026.9.11 시행 개정으로 고의·중대한 과실로 3년 내 반복 위반하거나 1천만명 이상 대규모 피해를 발생시킨 경우 전체 매출액의 10%를 초과하지 않는 범위에서 과징금을 부과할 수 있습니다(제64조의2②). 반대로 사전 예방 투자·보호체계 강화는 과징금 감경 사유가 됩니다(⑥).',
+      actions:[
+        '개인정보 보호 투자·교육·점검 기록 확보(감경 사유)',
+        '반복 위반 방지를 위한 시정조치 이행 관리',
+        '유출 대응 절차(72시간 통지·신고) 사전 수립',
+        'CEO·CPO 책임 체계 점검(제30조의3)'
+      ]
+    }
+  ];
+
+  /* ============================================================
+   * 데이터 2 — 법령 자료실(내장 스냅샷)
+   * data/laws.json 을 같은 출처에서 GET으로 읽지 못하면(오프라인 등) 이 스냅샷을 사용합니다.
+   * ============================================================ */
+  var LAWS_EMBED = /*__LAWS_EMBED_START__*/{"meta":{"schema_version":1,"data_updated_at":"2026-12-23T10:50:14+09:00","data_snapshot_label":"2026-12-23","disclaimer":"이 자료실은 일반 안내용 요약이며 법적 자문이 아닙니다. 최종 적용은 개인정보보호위원회·국가법령정보센터의 공식 원문과 담당 부서 검토를 따르세요.","law_versions":[{"name":"개인정보 보호법","effective_date":"2026-09-11","note":"법률 제21445호, 2026-03-10 일부개정","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=283839"},{"name":"개인정보 보호법 시행령","effective_date":"2026-11-10","note":"대통령령 제36804호(2026-11-10 타법개정). 유출 가능성 통지·CPO 신고 등 주요 개정은 2026-09-11 시행 대통령령 제36671호","url":"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"},{"name":"개인정보의 안전성 확보조치 기준","effective_date":"2026-07-01","note":"개인정보보호위원회고시 제2026-9호 (제15조제5호·제18조는 2027-01-01 시행)","url":"https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000281400"},{"name":"인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 (약칭: 인공지능기본법)","effective_date":"2026-01-22","note":"법률 제21311호, 2026-01-20 일부개정","url":"https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260122&lsiSeq=282791"}],"auto_update":{"last_run":"2026-12-23T10:50:14+09:00","status":"ok","sources":{"BS074":{"name":"보도자료","fetched":10,"error":null},"BS216":{"name":"고시·훈령","fetched":10,"error":null},"BS217":{"name":"안내서","fetched":13,"error":null}},"added_last_run":33}},"items":[{"id":"pipa-21445","type":"법률","title":"개인정보 보호법 일부개정 (법률 제21445호)","org":"국가법령정보센터 · 개인정보보호위원회","date":"2026-03-10","effective":"2026-09-11","status":"시행 중","summary":"개인정보 유출 사전예방과 피해구제를 강화한 2026년 개정법. 반복·고의·중과실 유출에 대한 징벌적 과징금(매출액 10% 이내), 사전 예방투자 과징금 감경, CEO 최종책임 명시, CPO 이사회 의결·신고, 유출 가능성 통지제, ISMS-P 인증 의무화(2027.7.1. 시행) 등을 담았다.","highlights":["반복·고의·중대한 과실 등 중대 위반 시 전체 매출액의 10% 이내 징벌적 과징금(제64조의2제2항 신설)","사전 예방 투자·보호체계 강화 시 과징금 의무 감경(제64조의2제6항 신설)","사업주·대표자(CEO)의 최종 책임 명시(제30조의3 신설), 개인정보 보호책임자(CPO) 권한 강화(제31조)","일정 규모 이상 처리자: CPO 지정·변경·해제 시 이사회 의결 및 보호위원회 신고 의무(제31조제3항 신설)","유출 가능성 통지제 도입(제34조제2항 신설), 유출등에 위조·변조·훼손 포함, 손해배상·분쟁조정 등 권리행사 방법 통지 추가(제34조제1항 제6·7호)","중요 개인정보처리자 개인정보 보호(ISMS-P) 인증 의무화(제32조의2제1항 단서) — 2027년 7월 1일 시행"],"links":[{"label":"개정문·개정이유 (국가법령정보센터)","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=283839"},{"label":"보도자료 — 9월 11일부터 시행 (개인정보보호위원회, 2026-09-10)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12459"}],"tags":["유출","과징금","CPO","통지","인증"]},{"id":"decree-36671","type":"시행령","title":"개인정보 보호법 시행령 일부개정 (대통령령 제36671호)","org":"국가법령정보센터 · 개인정보보호위원회","date":"2026-09-10","effective":"2026-09-11","status":"시행 중 (현행: 대통령령 제36804호, 2026-11-10 타법개정)","summary":"개정법의 위임사항을 구체화했다. 유출 통지·신고 72시간 기준, 유출 가능성 통지 요건·절차, CPO 지정·변경·해제 신고 대상과 절차, 과징금 감경 기준 등을 정했다.","highlights":["유출 통지·신고: 유출등이 되었음을 알게 된 때부터 72시간 이내(제39조, 제40조). 긴급조치·천재지변 시 사유 해소 후 즉시 가능","신고 대상: 1천명 이상 정보주체 유출 / 민감정보·고유식별정보 유출 / 외부 불법 접근에 의한 유출(제40조제1항)","유출 가능성 통지: 불법 접근 정황 등으로 유출 가능성이 높다고 합리적으로 판단되는 경우 72시간 내 통지(제39조의2·제39조의3 신설)","CPO 신고 대상: 연간 매출액등 1,800억원 초과, 고등교육기관, 상급종합병원, 공공시스템운영기관 등 — 사유 발생일부터 6개월 이내 신고(제32조제3항·제4항)"],"links":[{"label":"시행령 조문 (국가법령정보센터)","url":"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"},{"label":"보도자료 — 개정 법령 시행 (개인정보보호위원회, 2026-09-10)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12459"}],"tags":["유출","72시간","CPO","시행령"]},{"id":"gosi-2026-9","type":"고시","title":"개인정보의 안전성 확보조치 기준 (개인정보보호위원회고시 제2026-9호)","org":"개인정보보호위원회","date":"2026-07-01","effective":"2026-07-01","status":"시행 중 (일부 조항 2027-01-01 시행)","summary":"법 제29조·시행령 제30조에 따른 기술적·관리적·물리적 안전조치의 최소 기준. 내부 관리계획, 접근통제, 암호화, 접속기록 보관, 물리적 안전조치 등을 규정한다.","highlights":["내부 관리계획 수립·시행·점검 및 정기 교육(제4조)","접근권한 최소화·접근통제(제6조), 일일평균 100만명 이상 이용자 처리 시 인터넷망 차단 등(제6조의2)","암호화(제7조): 비밀번호 일방향 암호화, 주민등록번호·여권번호·운전면허번호·외국인등록번호·신용카드번호·계좌번호·생체인식정보 암호화 저장, 구간 암호화","접속기록 1년 이상 보관. 5만명 이상 처리, 고유식별정보·민감정보 처리, 기간통신사업자는 2년 이상(제8조제1항)","제15조제5호 및 제18조는 2027년 1월 1일부터 시행"],"links":[{"label":"고시 원문 안내 (개인정보보호위원회, 2026-07-02)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=G010020010&nttId=12226"},{"label":"행정규칙 (국가법령정보센터)","url":"https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000281400"}],"tags":["안전조치","암호화","접속기록","고시"]},{"id":"guide-2026-11","type":"안내서","title":"개인정보의 안전성 확보조치 기준 안내서 (2026.11)","org":"개인정보보호위원회 신기술개인정보과","date":"2026-11-05","effective":"","status":"현재 안내서","summary":"고시 일부 개정(2026.7.1.) 사항을 반영한 개인정보의 안전성 확보조치 기준 해설 안내서.","highlights":["고시 조문별 해설과 적용 기준","2026년 7월 1일 개정 사항 반영"],"links":[{"label":"안내서 게시글 (개인정보보호위원회, 2026-11-05)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=G010030020&nttId=12611"}],"tags":["안전조치","안내서"]},{"id":"ai-basic-law","type":"법률","title":"인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 (약칭: 인공지능기본법)","org":"국가법령정보센터 · 과학기술정보통신부","date":"2026-01-20","effective":"2026-01-22","status":"시행 중","summary":"AI 기본법 전면 시행. 고영향·생성형 AI 기반 운용 사실 사전 고지, 생성형 AI 결과물 표시, 실제와 구분하기 어려운 가상 음향·이미지·영상의 고지·표시 의무 등을 규정한다.","highlights":["사전 고지(제31조제1항): 고영향·생성형 AI 기반 서비스 제공 시 이용자에게 미리 고지","생성물 표시(제31조제2항): 생성형 AI 결과물임을 표시","가상 음향·이미지·영상(딥페이크 등)은 이용자가 명확히 인식할 수 있는 방식으로 고지·표시(제31조제3항)","고영향 AI: 사전 검토(제33조), 위험관리·설명방안 등 사업자 책무(제34조), 영향평가 노력(제35조)","투명성 의무는 1년 이상 계도기간 운영(2026-01-21 과기정통부 발표, 계도기간 중 사실조사·과태료 부과 유예)"],"links":[{"label":"법령 원문 (국가법령정보센터)","url":"https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260122&lsiSeq=282791"},{"label":"정책뉴스 — 인공지능기본법 22일 시행 (대한민국 정책브리핑, 2026-01-21)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148958380"}],"tags":["AI","딥페이크","생성형","표시의무"]},{"id":"ai-transparency-guide","type":"안내서","title":"인공지능 투명성 확보 안내 지침 (가이드라인)","org":"과학기술정보통신부","date":"2026-01-21","effective":"","status":"공개","summary":"AI 기본법 제31조 투명성 확보 의무의 구체적 이행 방법. 서비스 환경 내 표현과 외부 반출(다운로드·공유)을 구분하고, 딥페이크 등 가상 생성물은 사람이 명확히 인식할 수 있는 표시를 의무화했다.","highlights":["의무 주체: 이용자에게 AI 제품·서비스를 직접 제공하는 인공지능 사업자(국내 이용자 대상 해외 사업자 포함)","서비스 환경 내 표현은 UI·로고 등 유연한 표시 허용, 외부 반출 시 사람 인식 표시 또는 기계 판독 표시","딥페이크 등 실제와 구분하기 어려운 생성물은 사람이 명확히 인식하는 방식으로 표시"],"links":[{"label":"정책뉴스 — 인공지능기본법 시행·투명성 의무 (대한민국 정책브리핑, 2026-01-21)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148958380"}],"tags":["AI","투명성","가이드라인"]},{"id":"smart-glass-guide","type":"안내서","title":"스마트 글래스 개인정보 보호 안내서","org":"개인정보보호위원회 신기술개인정보과","date":"2026-12-18","effective":"","status":"공개","summary":"개발·제조사, 서비스 제공자, 업무 목적 도입·운영자, 이용자별 보호 기준을 제시한 첫 안내서. 법적 의무와 권고 사항을 구분하고 수집·이용·AI 분석·학습·전송·제공·저장·파기 단계별 기준을 담았다.","highlights":["비례성·적법성·투명성 등 8가지 기본 원칙과 처리 단계별 보호 기준","주체별 체크리스트 구분 — 도입·운영자는 촬영 사실 표시, 목적 외 사용 금지 등 점검","스마트 글래스는 이동형 영상정보처리기기 관련 기준이 적용될 수 있음(개인정보 보호법 제25조의2 등)"],"links":[{"label":"보도자료 — 스마트 글래스 개인정보 보호 안내서 공개 (개인정보보호위원회, 2026-12-18)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12742"}],"tags":["AI 영상","스마트 글래스","영상정보","안내서"]},{"id":"transfer-request-2027","type":"제도안내","title":"개인정보 전송요구권, 2027년 2월부터 민간 전 분야 시행 예정","org":"개인정보보호위원회","date":"2026-12-07","effective":"2027-02 (예정)","status":"시행 예정","summary":"정보주체가 자신의 개인정보를 자신 또는 지정한 제3자에게 전송할 것을 요구할 수 있는 본인전송요구권(법 제35조의2)이 2027년 2월부터 민간 전 분야로 본격 시행될 예정이다.","highlights":["근거: 개인정보 보호법 제35조의2(개인정보의 전송 요구)","민간 전 분야 본격 시행: 2027년 2월(개인정보위 보도자료, 2026-12-07)","사업자는 전송요구 접수·본인확인·전송 방식 등 대응 절차를 사전에 준비해야 함"],"links":[{"label":"보도자료 — 내년 2월부터 본인전송요구권 민간 전 분야 본격 시행 (대한민국 정책브리핑, 2026-12-07)","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792519"}],"tags":["전송요구권","마이데이터","2027"]},{"id":"cyber-privacy-measures","type":"정책","title":"선제적·회복력 중심 사이버보안·개인정보보호 종합대책","org":"관계부처 합동 · 개인정보보호위원회","date":"2026-12-17","effective":"","status":"발표","summary":"AI 기반 공격 증가에 대응해 상시 예방·능동 방어 중심으로 전환하는 종합대책. 2027년 1분기까지 방치된 계정·권한, 미사용 웹사이트·API, 미조치 취약점, 처리기간 경과 개인정보를 집중 점검하고 2027년 유출·침해 통합 신고창구를 시범운영한다.","highlights":["2027년 1분기까지 보호 사각지대 집중 점검 — 불필요한 계정·접근권한, 미사용 웹사이트·API, 미조치 취약점, 기간 경과 미삭제 개인정보","AI 기반 상시 위험관리 체계 2028년까지 정착","보호 투자·책임 이행 시 최대 40% 감경 + 조기 탐지·신속 신고 등 추가 최대 40% 감경","유출·침해사고 통합 신고창구 2027년 시범운영"],"links":[{"label":"보도자료 — AI 시대 사이버보안·개인정보 보호체계 전환 (개인정보보호위원회, 2026-12-17)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12740"}],"tags":["종합대책","점검","유출"]},{"id":"pseudonym-rule","type":"훈령","title":"가명정보 관리 및 제공에 관한 규정 (국무총리훈령 제924호)","org":"국가법령정보센터","date":"2026-03-25","effective":"2026-09-26","status":"시행 중","summary":"공공부문 가명정보의 관리·제공 절차와 기준을 정한 훈령.","highlights":["공공부문 가명정보의 관리·제공 기준","개인정보 보호법 제28조의2~제28조의5 및 가명정보 결합·반출 고시와 함께 적용"],"links":[{"label":"행정규칙 (국가법령정보센터)","url":"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2200000108621"}],"tags":["가명정보","공공","훈령"]},{"id":"cpo-meeting-2026-12-22","type":"보도자료","title":"2026년 개인정보 유출 신고 1,508건 — 공공·민간 CPO 간담회","org":"개인정보보호위원회 자율보호정책과","date":"2026-12-22","effective":"","status":"보도자료","summary":"개인정보위가 공공·민간 개인정보 보호책임자(CPO)와 유출 대응 간담회를 열었다. 2026년 1~11월 유출 신고는 1,508건(민간 1,153건, 공공 355건)으로 2025년 447건 대비 크게 늘었다. 5개 분야 20개 우선조치 사항을 안내했다.","highlights":["2026년 1~11월 유출 신고 1,508건(민간 1,153, 공공 355) — 2025년 447건 대비 증가","인터넷 노출 시스템 점검, 계정·접근권한 관리, 수탁사·상용 SW 관리, 정보자산 관리, 개인정보 취급자 관리 등 5개 분야 20개 우선조치","장기 미사용 계정·권한 회수, 구버전 API 삭제 등 긴급 점검 당부"],"links":[{"label":"보도자료 원문 (개인정보보호위원회, 2026-12-22)","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12749"}],"tags":["유출","CPO","보도자료"]},{"id":"impact-gosi-2025-7","type":"고시","title":"개인정보 영향평가에 관한 고시 (고시 제2025-7호)","org":"개인정보보호위원회","date":"2025-09-05","effective":"2025-09-05","status":"시행 중","summary":"공공기관 개인정보 영향평가의 절차와 기준을 정한 고시. 대상·절차는 개인정보 보호법 제33조 및 시행령 제35조를 따른다.","highlights":["영향평가 대상: 민감정보·고유식별정보 5만명 이상, 연계 50만명 이상, 100만명 이상 개인정보파일(시행령 제35조)","평가기관 지정 및 영향평가서 작성·제출 절차"],"links":[{"label":"행정규칙 (국가법령정보센터)","url":"https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=73485&efYd=0"}],"tags":["영향평가","고시"]},{"id":"pseudonym-gosi-2025-8","type":"고시","title":"가명정보의 결합 및 반출 등에 관한 고시 (고시 제2025-8호)","org":"개인정보보호위원회","date":"2025-09-09","effective":"2025-09-09","status":"시행 중","summary":"가명정보 결합의 절차·방법, 전문기관 지정, 결합 정보 반출 및 승인 기준을 정한 고시.","highlights":["서로 다른 처리자 간 가명정보 결합은 지정 전문기관이 수행(법 제28조의3)","결합 정보 반출 시 가명처리·승인 절차"],"links":[{"label":"행정규칙 (국가법령정보센터)","url":"https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000263732"}],"tags":["가명정보","결합","고시"]}],"feed":[{"id":"BS074-12750","board":"보도자료","board_id":"BS074","title":"개인정보위, 가명정보 우수사례를 공유하고 공공데이터 활용의 실무 길잡이를 제시한다","dept":"데이터안전정책과","date":"2026-12-22","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12750"},{"id":"BS074-12749","board":"보도자료","board_id":"BS074","title":"개인정보위, 공공‧민간 CPO와 함께 개인정보 유출 대응체계 강화 나선다","dept":"자율보호정책과","date":"2026-12-22","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12749"},{"id":"BS074-12747","board":"보도자료","board_id":"BS074","title":"퇴직공무원 전문성으로 개인정보 지킨 10개월, ‘개인정보 안전 지킴이’ 해단식 개최","dept":"조사총괄과","date":"2026-12-22","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12747"},{"id":"BS074-12746","board":"보도자료","board_id":"BS074","title":"개인정보위, 아태지역 아동·청소년 개인정보 보호 연구 결과 공개","dept":"국제협력담당관","date":"2026-12-22","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12746"},{"id":"BS074-12743","board":"보도자료","board_id":"BS074","title":"개인정보위, 각 부처 개인정보보호책임자(CPO)들과 공공부문 개인정보 유출 대응 강화","dept":"개인정보보호정책과","date":"2026-12-21","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12743"},{"id":"BS216-12745","board":"고시·훈령","board_id":"BS216","title":"[고시] 한국으로 이전된 개인정보의 처리와 관련한 ｢개인정보 보호법｣의 해석과 적용을 위한 보완규정(제2026-17호","dept":"법무감사담당관","date":"2026-12-21","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12745"},{"id":"BS074-12742","board":"보도자료","board_id":"BS074","title":"「스마트 글래스 개인정보 보호 안내서」 공개","dept":"신기술개인정보과","date":"2026-12-18","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12742"},{"id":"BS217-12741","board":"안내서","board_id":"BS217","title":"[현재 안내서] 스마트글래스 개인정보 보호 안내서","dept":"신기술개인정보과","date":"2026-12-18","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12741"},{"id":"BS074-12740","board":"보도자료","board_id":"BS074","title":"AI 시대에 맞춰 국가 사이버보안·개인정보 보호체계를 상시 예방, 능동 방어 중심으로 전환","dept":"사전실태점검과","date":"2026-12-17","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12740"},{"id":"BS074-12739","board":"보도자료","board_id":"BS074","title":"인공지능·양자컴퓨팅 시대, 개인정보 현안을 기술 전문가들과 함께 풀어간다","dept":"신기술개인정보과","date":"2026-12-17","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12739"},{"id":"BS074-12738","board":"보도자료","board_id":"BS074","title":"개인정보위, 정부혁신 TF 구성 및 국민제안 창구 운영","dept":"혁신기획담당관","date":"2026-12-17","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12738"},{"id":"BS074-12736","board":"보도자료","board_id":"BS074","title":"인공지능 대전환의 시대, 데이터 가치가 국민에게 돌아간다. ‘데이터 주권‧활용 간담회’ 개최","dept":"서비스혁신팀","date":"2026-12-16","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12736"},{"id":"BS216-12716","board":"고시·훈령","board_id":"BS216","title":"[훈령] 자율기구 공공실태점검단 설치 및 운영에 관한 규정(훈령 개정 제139호, 2026.12.12. 시행)","dept":"법무감사담당관","date":"2026-12-14","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12716"},{"id":"BS217-12619","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보관리 전문기관 지정 안내서 및 신청 관련 양식","dept":"범정부 마이데이터추진단","date":"2026-11-05","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12619"},{"id":"BS217-12611","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보의 안전성 확보조치 기준 안내서(2026.11.)","dept":"신기술개인정보과","date":"2026-11-05","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12611"},{"id":"BS217-12605","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보위 안내서 전체 목록('26.10.30. 기준)","dept":"개인정보보호정책과","date":"2026-10-30","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12605"},{"id":"BS216-12599","board":"고시·훈령","board_id":"BS216","title":"[훈령] 개인정보보호위원회 적극행정 면책제도 운영 규정(훈령 개정 제138호, 2026.10.26. 시행)","dept":"법무감사담당관","date":"2026-10-28","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12599"},{"id":"BS216-12598","board":"고시·훈령","board_id":"BS216","title":"[훈령] 개인정보보호위원회 규제업무 운영규정(훈령 개정 제137호, 2026.10.22. 시행)","dept":"법무감사담당관","date":"2026-10-28","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12598"},{"id":"BS217-12504","board":"안내서","board_id":"BS217","title":"[기타 자료] 2025 가명정보 활용 우수사례집","dept":"데이터안전정책과","date":"2026-09-16","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12504"},{"id":"BS216-12495","board":"고시·훈령","board_id":"BS216","title":"[고시] 개인정보 보호 법규 위반에 대한 징계권고 기준(개인정보위고시 제2026-16호, 2026.9.11. 시행)","dept":"법무감사담당관","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12495"},{"id":"BS216-12494","board":"고시·훈령","board_id":"BS216","title":"[고시] 개인정보 보호 법규 위반에 대한 고발 기준(개인정보위고시 제2026-15호, 2026.9.11. 시행)","dept":"법무감사담당관","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12494"},{"id":"BS216-12493","board":"고시·훈령","board_id":"BS216","title":"[고시] 개인정보 보호법 위반에 대한 과태료 부과기준(개인정보위고시 제2026-14호, 2026.9.11. 시행)","dept":"법무감사담당관","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12493"},{"id":"BS216-12491","board":"고시·훈령","board_id":"BS216","title":"[고시] 개인정보 보호위원회의 조사 및 처분에 관한 규정(개인정보위고시 제2026-13호, 2026.9.11. 시행)","dept":"법무감사담당관","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12491"},{"id":"BS216-12490","board":"고시·훈령","board_id":"BS216","title":"[고시] 개인정보 보호법 위반에 대한 과징금 부과기준(개인정보위고시 제2026-12호, 2026.9.11. 시행)","dept":"법무감사담당관","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12490"},{"id":"BS217-12501","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보 보호책임자 지정·신고 실무 매뉴얼(2026.9.)","dept":"디지털소통팀","date":"2026-09-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12501"},{"id":"BS216-12484","board":"고시·훈령","board_id":"BS216","title":"[고시] [과거 지침] ｢개인정보 보호위원회 처분결과의 공표기준｣(2020.11.18. 시행)","dept":"법무감사담당관","date":"2026-09-14","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS216&mCode=&nttId=12484"},{"id":"BS217-12468","board":"안내서","board_id":"BS217","title":"[현재 안내서] 과징금 투자감경제도 안내서","dept":"조사총괄과","date":"2026-09-11","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12468"},{"id":"BS217-12465","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보 유출등 대응 안내서(2026.9.)","dept":"조사총괄과","date":"2026-09-11","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12465"},{"id":"BS217-12436","board":"안내서","board_id":"BS217","title":"[현재 안내서] 공공 AX 프라이버시 보호 안내서(2026.7.)","dept":"인공지능프라이버시팀","date":"2026-08-31","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12436"},{"id":"BS217-12353","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보위 안내서 전체 목록(260731 기준)","dept":"개인정보보호정책과","date":"2026-08-03","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12353"},{"id":"BS217-12199","board":"안내서","board_id":"BS217","title":"[현재 안내서] (전 분야 마이데이터) 개인정보 전송요구권 제도 안내서(2026.6. 개정)","dept":"범정부 마이데이터추진단","date":"2026-06-25","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12199"},{"id":"BS217-12183","board":"안내서","board_id":"BS217","title":"[현재 안내서] 보건의료데이터 활용 가이드라인(2025.12.)","dept":"데이터안전정책과","date":"2026-06-15","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=12183"},{"id":"BS217-11429","board":"안내서","board_id":"BS217","title":"[현재 안내서] 개인정보 안내서 전체 목록('26.3.31. 기준)","dept":"개인정보보호정책과","date":"2025-08-19","url":"https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=&nttId=11429"}],"official_links":[{"label":"개인정보보호위원회 보도자료","url":"https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074"},{"label":"개인정보보호위원회 고시·훈령","url":"https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS216"},{"label":"개인정보보호위원회 안내서","url":"https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS217"},{"label":"국가법령정보센터 — 개인정보 보호법","url":"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95"},{"label":"국가법령정보센터 — 개인정보 보호법 시행령","url":"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9"},{"label":"국가법령정보센터 법령 검색","url":"https://www.law.go.kr/LSW/lsSc.do?query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95"}]}/*__LAWS_EMBED_END__*/;
+
+  /* ============================================================
+   * 공통 유틸
+   * ============================================================ */
+  var VERDICT = {
+    danger:{label:'🔴 위험', cls:'danger', order:0},
+    caution:{label:'🟡 확인', cls:'caution', order:1},
+    safe:{label:'🟢 안전', cls:'safe', order:2}
+  };
+  var SEV_LABEL = {high:'높음', medium:'중간', low:'낮음'};
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function $(sel){ return document.querySelector(sel); }
+  function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  /* 검색용 정규화 */
+  function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g,' ').trim(); }
+  ITEMS.forEach(function(it){
+    it._keys = (it.keys || []).map(norm);
+    it._hay = norm([it.title, it.cat, (it.keys||[]).join(' '), (it.laws||[]).join(' '), it.why, (it.actions||[]).join(' '), it.note||''].join(' '));
+    it._titleNorm = norm(it.title);
+  });
+
+  var state = {
+    tab: 'search',
+    verdict: 'all',
+    query: '',
+    selectedIds: [],
+    scan: null,
+    binaries: [],
+    fileSeq: 0,
+    pasteSeq: 0,
+    laws: null,
+    lawsSource: 'fallback',
+    feedBoard: 'all'
+  };
+
+  /* ============================================================
+   * 테마
+   * ============================================================ */
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    try { localStorage.setItem('pcb_theme', t); } catch(e){}
+  }
+  function initTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem('pcb_theme'); } catch(e){}
+    if(!saved){
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      saved = prefersDark ? 'dark' : 'light';
+    }
+    applyTheme(saved);
+  }
+
+  /* ============================================================
+   * 탭 전환
+   * ============================================================ */
+  function switchTab(tab){
+    state.tab = tab;
+    $all('.tab-btn').forEach(function(btn){
+      var on = btn.getAttribute('data-tab') === tab;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $all('.panel').forEach(function(p){ p.classList.add('hidden'); });
+    var panel = document.getElementById('panel-' + tab);
+    if(panel) panel.classList.remove('hidden');
+    if(tab === 'review') renderReview();
+    if(tab === 'laws') renderLaws();
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  /* ============================================================
+   * 탭 1 — 검색 & 판정
+   * ============================================================ */
+  function tokenMatches(item, token){
+    if(item._hay.indexOf(token) !== -1) return true;
+    for(var i=0;i<item._keys.length;i++){
+      var k = item._keys[i];
+      if(k.length >= 2 && (token.indexOf(k) !== -1 || k.indexOf(token) !== -1)) return true;
+    }
+    return false;
+  }
+  function scoreItem(item, q){
+    q = norm(q);
+    if(!q) return 0;
+    var qNoSp = q.replace(/\s+/g,'');
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var s = 0;
+    if(item._titleNorm === q) s += 200;
+    else if(item._titleNorm.replace(/\s+/g,'').indexOf(qNoSp) !== -1) s += 120;
+    else if(tokens.every(function(t){ return item._titleNorm.indexOf(t) !== -1; })) s += 80;
+    for(var i=0;i<item._keys.length;i++){
+      var k = item._keys[i];
+      if(k === q) s += 100;
+      else if(q.indexOf(k) !== -1 || k.indexOf(q) !== -1) s += 45;
+    }
+    if(item._hay.indexOf(q) !== -1) s += 25;
+    return s;
+  }
+  function getFilteredItems(){
+    var q = norm(state.query);
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var list = ITEMS.filter(function(it){
+      if(state.verdict !== 'all' && it.verdict !== state.verdict) return false;
+      if(!tokens.length) return true;
+      return tokens.every(function(t){ return tokenMatches(it, t); });
+    });
+    if(tokens.length){
+      list = list.slice().sort(function(a,b){
+        var sb = scoreItem(b, q) - scoreItem(a, q);
+        if(sb !== 0) return sb;
+        return VERDICT[a.verdict].order - VERDICT[b.verdict].order;
+      });
+    } else {
+      list = list.slice().sort(function(a,b){
+        return VERDICT[a.verdict].order - VERDICT[b.verdict].order;
+      });
+    }
+    return list;
+  }
+  function lawSearchUrl(ref){
+    return 'https://www.law.go.kr/LSW/lsSc.do?query=' + encodeURIComponent(ref || '개인정보 보호법');
+  }
+  function renderCounts(){
+    var c = {all:ITEMS.length, danger:0, caution:0, safe:0};
+    ITEMS.forEach(function(it){ c[it.verdict]++; });
+    document.getElementById('cnt-all').textContent = c.all;
+    document.getElementById('cnt-danger').textContent = c.danger;
+    document.getElementById('cnt-caution').textContent = c.caution;
+    document.getElementById('cnt-safe').textContent = c.safe;
+  }
+  function renderSearchResults(){
+    var list = getFilteredItems();
+    var line = document.getElementById('resultLine');
+    var q = state.query.trim();
+    var verdictTxt = state.verdict === 'all' ? '전체' : VERDICT[state.verdict].label;
+    line.innerHTML = '검색 결과 <strong>' + list.length + '</strong>개 ' +
+      (q ? '· 검색어: <strong>' + esc(q) + '</strong> ' : '') +
+      '· 필터: <span>' + esc(verdictTxt) + '</span>';
+
+    var wrap = document.getElementById('searchResults');
+    if(!list.length){
+      wrap.innerHTML = '<div class="empty-state"><strong>일치하는 항목이 없습니다.</strong>' +
+        '다른 키워드로 검색하거나 필터를 ‘전체’로 바꿔 보세요. 예: 주민번호, CCTV, 국외이전, 위탁, 유출</div>';
+      return;
+    }
+    var html = list.map(function(it){
+      var vm = VERDICT[it.verdict];
+      var selected = state.selectedIds.indexOf(it.id) !== -1;
+      var refs = (it.laws || []).map(function(r){ return '<span class="ref">' + esc(r) + '</span>'; }).join('');
+      var acts = (it.actions || []).map(function(a, i){
+        return '<li><label><input type="checkbox" data-act="' + esc(it.id) + '-' + i + '"><span>' + esc(a) + '</span></label></li>';
+      }).join('');
+      return '<article class="card ' + vm.cls + '" data-id="' + esc(it.id) + '">' +
+        '<div class="card-top">' +
+          '<span class="badge ' + vm.cls + '">' + vm.label + '</span>' +
+          '<span class="cat-chip">' + esc(it.cat) + '</span>' +
+          '<h3>' + esc(it.title) + '</h3>' +
+        '</div>' +
+        '<p class="why">' + esc(it.why) + '</p>' +
+        '<div class="refs">' + refs + '</div>' +
+        '<h4>바로 해야 할 조치</h4>' +
+        '<ul class="checklist">' + acts + '</ul>' +
+        (it.note ? '<p class="note">📝 ' + esc(it.note) + '</p>' : '') +
+        '<div class="card-foot">' +
+          '<a class="link-out" href="' + lawSearchUrl(it.laws && it.laws[0]) + '" target="_blank" rel="noopener noreferrer">국가법령정보센터에서 원문 검색 ↗</a>' +
+          '<button type="button" class="btn small ' + (selected ? 'selected' : '') + '" data-select="' + esc(it.id) + '">' +
+            (selected ? '✓ 검토 요청에 담김' : '+ 검토 요청에 담기') +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    wrap.innerHTML = html;
+  }
+
+  /* ============================================================
+   * 탭 2 — 로컬 파일 점검
+   * ============================================================ */
+  var DETECTOR_META = {
+    rrn:{label:'주민등록번호', severity:'high',
+      desc:'체크섬 검증을 통과한 주민등록번호 패턴입니다. 고유식별정보로 암호화 저장 대상이며, 법령 근거 없이 처리하면 위법 소지가 큽니다.',
+      action:'원문에서 즉시 삭제하거나 마스킹하고, 처리 근거(개인정보 보호법 제24조의2)와 암호화 여부를 확인하세요.'},
+    foreign:{label:'외국인등록번호', severity:'high',
+      desc:'체크섬 검증을 통과한 외국인등록번호 패턴입니다. 고유식별정보로 별도 동의 또는 법령 근거가 필요합니다.',
+      action:'처리 근거(제24조)를 확인하고 암호화 저장하세요. 불필요한 항목은 삭제하세요.'},
+    rrn_suspect:{label:'주민등록번호 의심 패턴(검증 불일치)', severity:'medium',
+      desc:'주민등록번호 형식과 비슷하지만 체크섬이 일치하지 않습니다. 가상 번호이거나 오탐일 수 있으나 원문 확인이 필요합니다.',
+      action:'실제 번호인지 확인하고, 사실이라면 즉시 삭제·마스킹하세요.'},
+    card:{label:'신용카드번호', severity:'high',
+      desc:'Luhn 검증을 통과한 신용카드번호 패턴입니다. 암호화 저장 대상이며 결제 목적 외 보관은 위험합니다.',
+      action:'PG 결제 외 보관 중이면 삭제하고, 필요 시 암호화·마스킹하세요. CVC·유효기간 동시 보관 여부를 확인하세요.'},
+    card_suspect:{label:'카드번호 의심 패턴(검증 불일치)', severity:'medium',
+      desc:'카드번호 형식(4자리 구분)이지만 Luhn 검증을 통과하지 않았습니다.',
+      action:'실제 카드번호인지 확인 후 삭제·마스킹하세요.'},
+    bizno:{label:'사업자등록번호', severity:'low',
+      desc:'체크섬을 통과한 사업자등록번호입니다. 번호 자체는 개인정보가 아닐 수 있으나 대표자 성명 등과 결합되면 개인정보가 될 수 있습니다.',
+      action:'공개 가능한 정보인지 확인하고 불필요한 보관은 피하세요.'},
+    bizno_suspect:{label:'사업자번호 의심 패턴(검증 불일치)', severity:'low',
+      desc:'사업자등록번호 형식이지만 체크섬이 맞지 않습니다.',
+      action:'실제 번호인지 확인하세요.'},
+    driver:{label:'운전면허번호 의심 패턴', severity:'medium',
+      desc:'운전면허번호 형식(2-2-6-2)입니다. 고유식별정보로 암호화 저장 대상입니다.',
+      action:'실제 번호인지 확인 후 삭제·마스킹하고, 필요 시 별도 동의와 암호화를 적용하세요.'},
+    passport:{label:'여권번호 의심 패턴', severity:'medium',
+      desc:'여권번호 형식(영문 1자 + 숫자 8자)입니다. 고유식별정보로 암호화 저장 대상입니다.',
+      action:'실제 번호인지 확인 후 삭제·마스킹하고, 필요 시 별도 동의와 암호화를 적용하세요.'},
+    phone:{label:'전화번호', severity:'low',
+      desc:'휴대전화·유선 전화번호는 개인정보입니다. 대량 보관 시 유출 위험과 마케팅 활용 동의 여부를 확인하세요.',
+      action:'수집 근거·보유기간을 확인하고, 마케팅 활용은 별도 동의를 받으세요.'},
+    email:{label:'이메일 주소', severity:'low',
+      desc:'이메일 주소는 개인정보입니다. 마케팅·광고 전송 시 정보통신망법 제50조 요건을 확인하세요.',
+      action:'수집 근거·보유기간을 확인하고, 광고성 정보 전송은 사전 동의와 수신거부 방법을 갖추세요.'},
+    account:{label:'계좌번호 의심 패턴', severity:'medium',
+      desc:'계좌번호 형태의 숫자 조합입니다. 계좌번호는 암호화 저장 대상입니다(안전성 확보조치 기준 제7조).',
+      action:'실제 계좌번호인지 확인하고, 맞다면 암호화·접근 최소화·목적 외 사용 금지를 적용하세요.'},
+    keyword:{label:'위험 키워드', severity:'low',
+      desc:'개인정보 관련 민감 키워드가 포함되어 있습니다. 문맥상 실제 개인정보 처리 내용이 있는지 확인하세요.',
+      action:'문맥을 확인하고, 해당 문서의 공개·공유 범위를 점검하세요.'}
+  };
+  var SEV_ORDER = {high:0, medium:1, low:2};
+
+  function daysInMonth(y, m){ return new Date(y, m, 0).getDate(); }
+  function rrnChecksumOk(d){
+    var w = [2,3,4,5,6,7,8,9,2,3,4,5], s = 0, i;
+    for(i=0;i<12;i++) s += Number(d.charAt(i)) * w[i];
+    return ((11 - (s % 11)) % 10) === Number(d.charAt(12));
+  }
+  function luhnOk(d){
+    var sum = 0, alt = false, i, n;
+    for(i=d.length-1;i>=0;i--){
+      n = Number(d.charAt(i));
+      if(alt){ n *= 2; if(n > 9) n -= 9; }
+      sum += n; alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+  function biznoOk(d){
+    var w = [1,3,7,1,3,7,1,3,5], s = 0, i;
+    for(i=0;i<9;i++) s += Number(d.charAt(i)) * w[i];
+    return ((10 - (s % 10)) % 10) === Number(d.charAt(9));
+  }
+
+  function maskValue(id, raw){
+    var s = String(raw || '').trim();
+    if(id === 'keyword') return s;
+    if(id === 'email'){
+      var parts = s.split('@');
+      var local = parts[0] || '';
+      var dom = (parts[1] || '').split('.');
+      return local.slice(0,1) + '***@' + (dom[0] || '').slice(0,1) + '***.' + (dom[dom.length-1] || '');
+    }
+    if(s.length <= 4) return new Array(s.length + 1).join('•');
+    return s.slice(0,2) + new Array(s.length - 3).join('•') + s.slice(-2);
+  }
+
+  var KEYWORD_RE = /(주민등록번호|주민번호|비밀번호|패스워드|민감정보|건강정보|병력|고유식별정보|제3자\s?제공|국외\s?이전|가명정보|생체정보|생체인식|지문|얼굴인식|cctv|영상정보|법정대리인|위탁|수탁|유출|접속기록|안전성\s?확보조치)/gi;
+
+  function scanText(text){
+    var src = String(text || '');
+    var found = new Map();
+    var occupied = [];
+    function overlaps(s, e){
+      for(var i=0;i<occupied.length;i++){
+        if(s < occupied[i][1] && e > occupied[i][0]) return true;
+      }
+      return false;
+    }
+    function lineOf(idx){
+      var n = 1;
+      for(var i=0;i<idx && i<src.length;i++){ if(src.charCodeAt(i) === 10) n++; }
+      return n;
+    }
+    function add(id, raw, idx){
+      var f = found.get(id);
+      if(!f){ f = {count:0, samples:[]}; found.set(id, f); }
+      f.count++;
+      if(f.samples.length < 5){
+        f.samples.push({masked: maskValue(id, raw), line: lineOf(idx)});
+      }
+    }
+    var m;
+
+    // 1) 주민등록번호 / 외국인등록번호 (체크섬)
+    var rrnRe = /(?<!\d)(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-. ]?([1-8])(\d{6})(?!\d)/g;
+    while((m = rrnRe.exec(src)) !== null){
+      var raw = m[0];
+      var digits = raw.replace(/\D/g, '');
+      if(digits.length !== 13) continue;
+      var yy = Number(m[1]);
+      var y = yy <= 26 ? 2000 + yy : 1900 + yy;
+      if(Number(m[3]) > daysInMonth(y, Number(m[2]))) continue;
+      if(overlaps(m.index, m.index + raw.length)) continue;
+      occupied.push([m.index, m.index + raw.length]);
+      var gender = m[4];
+      if(rrnChecksumOk(digits)) add(gender >= '5' ? 'foreign' : 'rrn', raw, m.index);
+      else add('rrn_suspect', raw, m.index);
+    }
+
+    // 2) 신용카드번호 (Luhn)
+    var cardRe = /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g;
+    while((m = cardRe.exec(src)) !== null){
+      var craw = m[0];
+      var cdigits = craw.replace(/\D/g, '');
+      if(cdigits.length < 13 || cdigits.length > 19) continue;
+      if(!/[2-6]/.test(cdigits.charAt(0))) continue;
+      if(overlaps(m.index, m.index + craw.length)) continue;
+      if(luhnOk(cdigits)){
+        occupied.push([m.index, m.index + craw.length]);
+        add('card', craw, m.index);
+      } else if(/^\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}$/.test(craw)){
+        occupied.push([m.index, m.index + craw.length]);
+        add('card_suspect', craw, m.index);
+      }
+    }
+
+    // 3) 사업자등록번호 (체크섬)
+    var bizRe = /(?<!\d)(\d{3})-(\d{2})-(\d{5})(?!\d)/g;
+    while((m = bizRe.exec(src)) !== null){
+      if(overlaps(m.index, m.index + m[0].length)) continue;
+      occupied.push([m.index, m.index + m[0].length]);
+      var bd = m[1] + m[2] + m[3];
+      add(biznoOk(bd) ? 'bizno' : 'bizno_suspect', m[0], m.index);
+    }
+
+    // 4) 운전면허번호
+    var drvRe = /(?<!\d)(\d{2})-(\d{2})-(\d{6})-(\d{2})(?!\d)/g;
+    while((m = drvRe.exec(src)) !== null){
+      if(overlaps(m.index, m.index + m[0].length)) continue;
+      occupied.push([m.index, m.index + m[0].length]);
+      add('driver', m[0], m.index);
+    }
+
+    // 5) 여권번호
+    var passRe = /(?<![A-Za-z0-9])[MSRODmsrod]\d{8}(?![A-Za-z0-9])/g;
+    while((m = passRe.exec(src)) !== null){
+      if(overlaps(m.index, m.index + m[0].length)) continue;
+      occupied.push([m.index, m.index + m[0].length]);
+      add('passport', m[0], m.index);
+    }
+
+    // 6) 전화번호
+    var phoneRe = /(?<!\d)(?:01[016789][-. ]?\d{3,4}[-. ]?\d{4}|0\d{1,2}-\d{3,4}-\d{4})(?!\d)/g;
+    while((m = phoneRe.exec(src)) !== null){
+      if(overlaps(m.index, m.index + m[0].length)) continue;
+      occupied.push([m.index, m.index + m[0].length]);
+      add('phone', m[0], m.index);
+    }
+
+    // 7) 계좌번호 의심 패턴
+    var accRe = /(?<!\d)(\d{2,6})-(\d{2,6})-(\d{2,8})(?:-(\d{1,4}))?(?!\d)/g;
+    while((m = accRe.exec(src)) !== null){
+      var adigits = m[0].replace(/\D/g, '');
+      if(adigits.length < 10 || adigits.length > 16) continue;
+      if(overlaps(m.index, m.index + m[0].length)) continue;
+      occupied.push([m.index, m.index + m[0].length]);
+      add('account', m[0], m.index);
+    }
+
+    // 8) 이메일
+    var mailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+    while((m = mailRe.exec(src)) !== null){
+      add('email', m[0], m.index);
+    }
+
+    // 9) 위험 키워드
+    KEYWORD_RE.lastIndex = 0;
+    while((m = KEYWORD_RE.exec(src)) !== null){
+      if(m[0].length === 0){ KEYWORD_RE.lastIndex++; continue; }
+      add('keyword', m[0], m.index);
+    }
+
+    var types = [];
+    found.forEach(function(f, id){
+      var meta = DETECTOR_META[id] || {label:id, severity:'low', desc:'', action:''};
+      types.push({id:id, label:meta.label, severity:meta.severity, desc:meta.desc, action:meta.action, count:f.count, samples:f.samples});
+    });
+    types.sort(function(a,b){
+      var d = SEV_ORDER[a.severity] - SEV_ORDER[b.severity];
+      if(d !== 0) return d;
+      return b.count - a.count;
+    });
+    var total = 0;
+    var hasHigh = false;
+    types.forEach(function(t){ total += t.count; if(t.severity === 'high') hasHigh = true; });
+    var verdict = hasHigh ? 'danger' : (types.length ? 'caution' : 'safe');
+    return {verdict: verdict, total: total, types: types};
+  }
+
+  function decodeBuffer(buf){
+    try {
+      return {text: new TextDecoder('utf-8', {fatal:true}).decode(buf), enc:'UTF-8'};
+    } catch(e1){
+      try {
+        return {text: new TextDecoder('euc-kr').decode(buf), enc:'EUC-KR'};
+      } catch(e2){
+        return {text: new TextDecoder('utf-8').decode(buf), enc:'UTF-8(일부 손상)'};
+      }
+    }
+  }
+  var BINARY_EXTS = new Set(['.pdf','.docx','.doc','.xlsx','.xls','.pptx','.ppt','.hwp','.hwpx','.zip','.rar','.7z','.alz','.egg',
+    '.jpg','.jpeg','.png','.gif','.bmp','.webp','.tif','.tiff','.heic','.mp4','.mov','.avi','.mkv','.mp3','.wav','.m4a',
+    '.exe','.dll','.bin','.psd','.ai','.pages','.numbers','.key','.class','.jar']);
+  var MAX_BYTES = 10 * 1024 * 1024;
+
+  function mergeScanResult(res, sourceMeta){
+    if(!state.scan){
+      state.scan = {verdict:'safe', total:0, typeMap:{}, sources:[]};
+    }
+    res.types.forEach(function(t){
+      var cur = state.scan.typeMap[t.id];
+      if(!cur){
+        cur = {id:t.id, label:t.label, severity:t.severity, desc:t.desc, action:t.action, count:0, samples:[]};
+        state.scan.typeMap[t.id] = cur;
+      }
+      cur.count += t.count;
+      t.samples.forEach(function(s){
+        if(cur.samples.length < 5 && !cur.samples.some(function(x){ return x.masked === s.masked; })){
+          cur.samples.push(s);
+        }
+      });
+    });
+    var types = Object.keys(state.scan.typeMap).map(function(k){ return state.scan.typeMap[k]; });
+    types.sort(function(a,b){
+      var d = SEV_ORDER[a.severity] - SEV_ORDER[b.severity];
+      if(d !== 0) return d;
+      return b.count - a.count;
+    });
+    var total = 0, hasHigh = false;
+    types.forEach(function(t){ total += t.count; if(t.severity === 'high') hasHigh = true; });
+    state.scan.types = types;
+    state.scan.total = total;
+    state.scan.verdict = hasHigh ? 'danger' : (types.length ? 'caution' : 'safe');
+    state.scan.sources.push(sourceMeta);
+  }
+
+  function formatBytes(n){
+    if(n == null) return '';
+    if(n < 1024) return n + 'B';
+    if(n < 1024*1024) return (n/1024).toFixed(1) + 'KB';
+    return (n/1024/1024).toFixed(1) + 'MB';
+  }
+
+  function renderBinaryNotice(){
+    var box = document.getElementById('binaryNotice');
+    if(!state.binaries.length){ box.classList.add('hidden'); box.innerHTML = ''; return; }
+    box.classList.remove('hidden');
+    var names = state.binaries.map(function(b){
+      return '<li><strong>' + esc(b.name) + '</strong>' + (b.ext ? ' <code>' + esc(b.ext) + '</code>' : '') + '</li>';
+    }).join('');
+    box.innerHTML = '<strong>📎 바이너리 파일은 텍스트로 바로 추출할 수 없습니다.</strong> ' +
+      '아래 파일은 브라우저에서 본문을 읽을 수 없어 점검하지 않았습니다(어떤 서버로도 전송되지 않음).<ul>' + names + '</ul>' +
+      '파일을 열어 본문을 복사한 뒤, 위 <strong>‘텍스트 붙여넣기 점검’</strong> 상자에 붙여넣어 점검해 주세요.' +
+      '<br><span style="color:var(--muted);">지원 한계: .pdf / .docx / .xlsx / .pptx / .hwp / .hwpx 등은 텍스트 추출을 하지 않습니다.</span>';
+  }
+
+  function renderScanResult(){
+    var wrap = document.getElementById('scanResult');
+    if(!state.scan){
+      wrap.innerHTML = '';
+      renderBinaryNotice();
+      return;
+    }
+    var s = state.scan;
+    var vm = VERDICT[s.verdict];
+    var srcTxt = s.sources.map(function(src){
+      return src.label + (src.name ? ' · ' + esc(src.name) : '') + ' (' + esc(src.enc) + ', ' + formatBytes(src.size) + (src.truncated ? ', 앞 10MB만' : '') + ')';
+    }).join(' · ');
+
+    var summaryText = s.verdict === 'danger'
+      ? '개인정보 패턴 ' + s.total + '건이 탐지되었습니다. 아래 유형을 확인하고 원문을 안전하게 처리하세요.'
+      : (s.verdict === 'caution'
+        ? '개인정보 패턴 ' + s.total + '건이 탐지되었습니다. 개인정보일 수 있으니 문맥과 보관 범위를 확인하세요.'
+        : '탐지된 개인정보 패턴이 없습니다. 다만 자동 점검은 오탐·미탐이 있을 수 있으니 문맥 확인은 필요합니다.');
+
+    var html = '';
+    html += '<div class="scan-summary ' + vm.cls + '">' +
+      '<span class="badge ' + vm.cls + '" style="font-size:14px;padding:6px 14px;">' + vm.label + '</span>' +
+      '<div><div class="big">종합 판정: ' + vm.label.replace(/^\S+\s/, '') + ' · 탐지 ' + s.total + '건</div>' +
+      '<div class="sub">' + esc(summaryText) + '</div></div>' +
+      '<div class="spacer"></div>' +
+      '<button type="button" class="btn small" id="addScanToReviewBtn">+ 탐지 요약을 검토 요청에 담기</button>' +
+      '</div>';
+    html += '<p class="scan-sources">점검 대상: ' + srcTxt + ' · <span>파일명·원문은 검토 요청에 포함되지 않습니다.</span></p>';
+
+    if(s.types.length){
+      html += s.types.map(function(t){
+        var samples = t.samples.map(function(x){
+          return '<span class="sample"><span class="ln">' + x.line + '행</span>' + esc(x.masked) + '</span>';
+        }).join('');
+        return '<div class="type-card">' +
+          '<div class="tc-top">' +
+            '<span class="badge sev-' + t.severity + '">' + (t.severity === 'high' ? '🔴 높음' : (t.severity === 'medium' ? '🟡 중간' : '⚪ 낮음')) + '</span>' +
+            '<h4>' + esc(t.label) + '</h4>' +
+            '<span class="cnt">' + t.count + '건' + (t.count > t.samples.length ? ' (미리보기 ' + t.samples.length + '건)' : '') + '</span>' +
+          '</div>' +
+          '<p class="desc">' + esc(t.desc) + '</p>' +
+          '<div class="sample-row">' + samples + '</div>' +
+          '<p class="act">💡 ' + esc(t.action) + '</p>' +
+        '</div>';
+      }).join('');
+    } else {
+      html += '<div class="empty-state" style="margin-top:12px;"><strong>탐지된 패턴이 없습니다.</strong>자동 점검은 정규식·체크섬 기반이라 100% 보장은 아닙니다. 민감한 문서라면 문맥을 직접 확인하세요.</div>';
+    }
+    wrap.innerHTML = html;
+    renderBinaryNotice();
+
+    var addBtn = document.getElementById('addScanToReviewBtn');
+    if(addBtn){
+      addBtn.addEventListener('click', function(){
+        var summary = {
+          verdict: state.scan.verdict,
+          total: state.scan.total,
+          types: state.scan.types.map(function(t){ return {label:t.label, count:t.count, severity:t.severity}; })
+        };
+        state.scanSummary = summary;
+        updateReviewCount();
+        renderReview();
+        toast('건수·유형 요약이 검토 요청에 담겼습니다 (원문·파일명 제외)');
+      });
+    }
+  }
+
+  async function readFileBuffer(file){
+    if(file.arrayBuffer) return await file.arrayBuffer();
+    return await new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onload = function(){ resolve(fr.result); };
+      fr.onerror = function(){ reject(fr.error); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+
+  async function processFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    if(!files.length) return;
+    for(var i=0;i<files.length;i++){
+      var file = files[i];
+      var extMatch = file.name.match(/\.[^.]+$/);
+      var ext = extMatch ? extMatch[0].toLowerCase() : '';
+      if(BINARY_EXTS.has(ext)){
+        state.binaries.push({name:file.name, ext:ext});
+        continue;
+      }
+      if(file.size === 0){
+        state.binaries.push({name:file.name, ext:ext});
+        continue;
+      }
+      try {
+        var buf = await readFileBuffer(file);
+        var truncated = buf.byteLength > MAX_BYTES;
+        var view = truncated ? buf.slice(0, MAX_BYTES) : buf;
+        var dec = decodeBuffer(view);
+        var res = scanText(dec.text);
+        state.fileSeq++;
+        mergeScanResult(res, {
+          label: '파일 #' + state.fileSeq,
+          name: file.name,
+          enc: dec.enc,
+          size: file.size,
+          truncated: truncated
+        });
+      } catch(err){
+        state.binaries.push({name:file.name, ext:ext});
+      }
+    }
+    renderScanResult();
+    renderReview();
+    if(files.length) toast('로컬에서만 점검했습니다 — 외부 전송 없음');
+  }
+
+  var SAMPLE_TEXT = [
+    '[테스트용 가상 데이터 — 실제 인물 정보가 아닙니다]',
+    '성명: 홍길동',
+    '연락처: 010-1234-5678',
+    '이메일: hong.gildong@example.com',
+    '주민등록번호: 900101-1234568',
+    '주민등록번호(체크섬 불일치 예시): 900101-1234567',
+    '카드번호: 4111-1111-1111-1111',
+    '계좌번호: 123-456-789012',
+    '여권번호: M12345678',
+    '운전면허번호: 12-34-567890-12',
+    '사업자등록번호: 123-45-67895',
+    '메모: 비밀번호는 별도 보관, 민감정보(건강정보) 포함, 제3자 제공 동의 필요, 국외이전 검토 중'
+  ].join('\n');
+
+  function scanPastedText(){
+    var ta = document.getElementById('pasteInput');
+    var text = ta.value;
+    if(!text.trim()){ toast('붙여넣은 텍스트가 없습니다'); return; }
+    var bytes = 0;
+    try { bytes = new TextEncoder().encode(text).byteLength; } catch(e){ bytes = text.length; }
+    var res = scanText(text);
+    state.pasteSeq++;
+    mergeScanResult(res, {label:'붙여넣기 텍스트 #' + state.pasteSeq, name:'', enc:'텍스트', size:bytes, truncated:false});
+    renderScanResult();
+    renderReview();
+    toast('로컬에서만 점검했습니다 — 외부 전송 없음');
+  }
+
+  function clearScan(){
+    state.scan = null;
+    state.binaries = [];
+    state.scanSummary = null;
+    state.fileSeq = 0;
+    state.pasteSeq = 0;
+    document.getElementById('pasteInput').value = '';
+    renderScanResult();
+    renderReview();
+    updateReviewCount();
+    toast('점검 결과를 지웠습니다');
+  }
+
+  /* ============================================================
+   * 탭 3 — 법령·고시 자료실
+   * ============================================================ */
+  function fmtDateTime(iso){
+    if(!iso) return '—';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function renderHeaderMeta(){
+    var laws = state.laws;
+    var meta = (laws && laws.meta) || {};
+    var upd = document.getElementById('metaUpdated');
+    var auto = document.getElementById('metaAuto');
+    if(meta.data_updated_at){
+      upd.innerHTML = '법령 데이터 기준: <strong>' + esc(fmtDateTime(meta.data_updated_at)) + '</strong>' +
+        (state.lawsSource === 'remote' ? ' · 최신본' : ' · 내장 스냅샷(오프라인)');
+    } else {
+      upd.textContent = '법령 데이터 기준: —';
+    }
+    var au = meta.auto_update || {};
+    auto.innerHTML = '자동 갱신: <strong>' + esc(au.last_run ? fmtDateTime(au.last_run) : '—') + '</strong> · 매일 09:00 (KST)';
+  }
+
+  async function loadLaws(){
+    var controller = new AbortController();
+    var timer = setTimeout(function(){ controller.abort(); }, 3500);
+    try {
+      var res = await fetch('data/laws.json', {method:'GET', cache:'no-store', credentials:'omit', signal: controller.signal});
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      var json = await res.json();
+      if(!json || !Array.isArray(json.items)) throw new Error('bad data');
+      state.laws = json;
+      state.lawsSource = 'remote';
+    } catch(err){
+      state.laws = LAWS_EMBED;
+      state.lawsSource = 'fallback';
+    } finally {
+      clearTimeout(timer);
+    }
+    renderHeaderMeta();
+    renderLaws();
+  }
+
+  function renderLaws(){
+    var laws = state.laws;
+    if(!laws){ return; }
+    var meta = laws.meta || {};
+    var metaBox = document.getElementById('lawsMeta');
+    metaBox.innerHTML =
+      '<span class="meta-badge">📅 데이터 기준 <strong>' + esc(meta.data_updated_at ? fmtDateTime(meta.data_updated_at) : '—') + '</strong></span>' +
+      '<span class="meta-badge">🔄 마지막 자동 갱신 <strong>' + esc(meta.auto_update && meta.auto_update.last_run ? fmtDateTime(meta.auto_update.last_run) : '—') + '</strong> · 매일 09:00 KST</span>' +
+      '<span class="meta-badge">' + (state.lawsSource === 'remote' ? '🌐 data/laws.json 실시간 로드' : '📦 내장 스냅샷 사용 중(오프라인)') + '</span>';
+
+    var itemsBox = document.getElementById('lawItems');
+    itemsBox.innerHTML = (laws.items || []).map(function(it){
+      var links = (it.links || []).map(function(l){
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+      }).join('');
+      var hl = (it.highlights || []).map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('');
+      var dates = [];
+      if(it.date) dates.push('공포·발표 ' + it.date);
+      if(it.effective) dates.push('시행 ' + it.effective);
+      if(it.status) dates.push(it.status);
+      return '<article class="law-card">' +
+        '<div class="lc-top">' +
+          '<span class="type-chip ' + esc(it.type || '') + '">' + esc(it.type || '자료') + '</span>' +
+          '<h3>' + esc(it.title) + '</h3>' +
+        '</div>' +
+        '<div class="dates">' + esc(dates.join(' · ')) + (it.org ? ' · ' + esc(it.org) : '') + '</div>' +
+        '<p class="law-summary">' + esc(it.summary) + '</p>' +
+        (hl ? '<ul>' + hl + '</ul>' : '') +
+        '<div class="law-links">' + links + '</div>' +
+      '</article>';
+    }).join('') || '<div class="empty-state">등록된 법령 카드가 없습니다.</div>';
+
+    renderFeed();
+    var linksBox = document.getElementById('officialLinks');
+    linksBox.innerHTML = (laws.official_links || []).map(function(l){
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+    }).join('');
+  }
+
+  function renderFeed(){
+    var laws = state.laws;
+    if(!laws) return;
+    var feed = laws.feed || [];
+    var list = feed.filter(function(f){
+      return state.feedBoard === 'all' || f.board === state.feedBoard;
+    });
+    var box = document.getElementById('feedList');
+    if(!list.length){
+      box.innerHTML = '<div class="empty-state"><strong>자동 수집된 소식이 없습니다.</strong>자동 갱신 워크플로우가 실행되면 이곳에 보도자료·고시·안내서가 표시됩니다.</div>';
+      return;
+    }
+    var au = (laws.meta && laws.meta.auto_update) || {};
+    var statusNote = '';
+    if(au.status === 'partial') statusNote = ' (일부 출처 수집 실패 — 기존 자료 유지)';
+    if(au.status === 'seed') statusNote = ' (초기 데이터)';
+    box.innerHTML = list.map(function(f){
+      return '<a class="feed-item" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="f-date">' + esc(f.date || '') + '</span>' +
+        '<span class="f-main">' +
+          '<span class="f-title">' + esc(f.title) + '</span>' +
+          '<span class="f-sub">' + esc(f.board || '') + (f.dept ? ' · ' + esc(f.dept) : '') + '</span>' +
+        '</span>' +
+        '<span class="f-board">' + esc(f.board || '') + '</span>' +
+      '</a>';
+    }).join('') + '<p class="load-note">출처: 개인정보보호위원회 공개 게시판(pipc.go.kr) · 자동 수집 ' + list.length + '건' + esc(statusNote) + '</p>';
+  }
+
+  /* ============================================================
+   * 탭 4 — 협업 & 검토 요청
+   * ============================================================ */
+  function getItemById(id){
+    for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id === id) return ITEMS[i];
+    return null;
+  }
+  function updateReviewCount(){
+    var n = state.selectedIds.length + (state.scanSummary ? 1 : 0);
+    var el = document.getElementById('reviewCount');
+    if(el) el.textContent = n;
+  }
+  function todayStr(){
+    var d = new Date();
+    var p = function(x){ return (x < 10 ? '0' : '') + x; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+  }
+  function buildReviewText(){
+    var lines = [];
+    lines.push('[개인정보 보호 검토 요청]');
+    lines.push('');
+    lines.push('■ 요청일: ' + todayStr());
+    lines.push('■ 요청 내용: 아래 항목에 대한 적법성 검토 및 보완 조치 의견을 요청드립니다.');
+    lines.push('');
+
+    var picked = state.selectedIds.map(getItemById).filter(Boolean);
+    if(picked.length){
+      lines.push('1) 검토 요청 항목 (' + picked.length + '건)');
+      picked.forEach(function(it, idx){
+        var vm = VERDICT[it.verdict];
+        lines.push('  ' + (idx+1) + '. [' + vm.label + '] ' + it.title);
+        lines.push('     · 관련 법령: ' + (it.laws || []).join(' / '));
+        var summary = it.why.length > 110 ? it.why.slice(0, 110) + '…' : it.why;
+        lines.push('     · 요지: ' + summary);
+        if(it.actions && it.actions.length) lines.push('     · 우선 조치: ' + it.actions[0]);
+      });
+      lines.push('');
+    } else {
+      lines.push('1) 검토 요청 항목: (탭 1에서 항목을 담으면 이곳에 정리됩니다)');
+      lines.push('');
+    }
+
+    if(state.scanSummary){
+      var ss = state.scanSummary;
+      var vm2 = VERDICT[ss.verdict];
+      lines.push('2) 로컬 파일 점검 요약 (원문·파일명 제외)');
+      lines.push('  · 종합 판정: ' + vm2.label + ' (탐지 ' + ss.total + '건)');
+      if(ss.types && ss.types.length){
+        lines.push('  · 탐지 유형: ' + ss.types.map(function(t){ return t.label + ' ' + t.count + '건'; }).join(', '));
+      } else {
+        lines.push('  · 탐지 유형: 없음');
+      }
+      lines.push('  · ※ 원문 개인정보와 파일명은 포함하지 않았습니다. 파일 점검은 브라우저 로컬에서만 수행되었습니다.');
+      lines.push('');
+    } else {
+      lines.push('2) 로컬 파일 점검 요약: (탭 2에서 점검 후 ‘탐지 요약을 검토 요청에 담기’를 누르면 이곳에 건수·유형만 추가됩니다)');
+      lines.push('');
+    }
+
+    lines.push('3) 협조 요청 사항');
+    lines.push('  · 위 항목에 대한 적법성 검토와 필요한 보완 조치 의견을 부탁드립니다.');
+    lines.push('  · 추가 확인이 필요한 자료가 있으면 알려 주세요.');
+    lines.push('');
+    lines.push('---');
+    lines.push('※ 이 문구는 개인정보 보안 점검 보드(브라우저 로컬 처리)에서 자동 생성되었습니다.');
+    lines.push('※ 원문 개인정보·첨부파일은 포함하지 않았습니다. 이슈 작성 시에도 원문 개인정보 업로드를 금지합니다.');
+    return lines.join('\n');
+  }
+
+  function renderReview(){
+    var selBox = document.getElementById('selectedList');
+    var picked = state.selectedIds.map(getItemById).filter(Boolean);
+    if(!picked.length){
+      selBox.innerHTML = '<div class="load-note">아직 담은 항목이 없습니다. 탭 1의 카드에서 <strong>+ 검토 요청에 담기</strong>를 눌러 주세요.</div>';
+    } else {
+      selBox.innerHTML = picked.map(function(it){
+        var vm = VERDICT[it.verdict];
+        return '<div class="pill-item">' +
+          '<span class="pi-label"><span class="badge ' + vm.cls + '" style="font-size:11px;padding:1px 8px;">' + vm.label + '</span>' +
+          '<span class="pi-title">' + esc(it.title) + '</span></span>' +
+          '<button type="button" class="pill-remove" data-remove-item="' + esc(it.id) + '" aria-label="항목 빼기">✕</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    var sumBox = document.getElementById('scanSummaryList');
+    if(!state.scanSummary){
+      sumBox.innerHTML = '<div class="load-note">아직 담은 점검 요약이 없습니다. 탭 2에서 파일·텍스트를 점검한 뒤 <strong>+ 탐지 요약을 검토 요청에 담기</strong>를 눌러 주세요.</div>';
+    } else {
+      var ss = state.scanSummary;
+      var vm3 = VERDICT[ss.verdict];
+      sumBox.innerHTML = '<div class="pill-item">' +
+        '<span class="pi-label"><span class="badge ' + vm3.cls + '" style="font-size:11px;padding:1px 8px;">' + vm3.label + '</span>' +
+        '<span class="pi-title">탐지 ' + ss.total + '건 · ' + (ss.types.length ? ss.types.map(function(t){ return t.label + ' ' + t.count; }).join(', ') : '탐지 없음') + '</span></span>' +
+        '<button type="button" class="pill-remove" data-remove-scan="1" aria-label="점검 요약 빼기">✕</button>' +
+      '</div>';
+    }
+
+    var ta = document.getElementById('reviewText');
+    if(ta) ta.value = buildReviewText();
+    updateReviewCount();
+
+    // pill 제거 버튼
+    $all('[data-remove-item]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-remove-item');
+        state.selectedIds = state.selectedIds.filter(function(x){ return x !== id; });
+        renderReview();
+        renderSearchResults();
+      });
+    });
+    var rmScan = document.querySelector('[data-remove-scan]');
+    if(rmScan){
+      rmScan.addEventListener('click', function(){
+        state.scanSummary = null;
+        renderReview();
+      });
+    }
+  }
+
+  async function copyReview(){
+    var ta = document.getElementById('reviewText');
+    if(!ta) return;
+    ta.focus();
+    ta.select();
+    try {
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(ta.value);
+      } else {
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        if(!ok) throw new Error('copy failed');
+      }
+      toast('검토 요청 문구를 복사했습니다');
+    } catch(err){
+      try { document.execCommand('copy'); toast('검토 요청 문구를 복사했습니다'); }
+      catch(e2){ toast('복사가 차단되었습니다 — 직접 선택해 Ctrl+C 해 주세요'); }
+    }
+  }
+
+  /* ============================================================
+   * 이벤트 바인딩
+   * ============================================================ */
+  function bindEvents(){
+    // 탭
+    $all('.tab-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
+    });
+
+    // 테마
+    document.getElementById('themeBtn').addEventListener('click', function(){
+      var cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // 탭 1 검색
+    var searchInput = document.getElementById('searchInput');
+    var debounceTimer = null;
+    searchInput.addEventListener('input', function(){
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function(){
+        state.query = searchInput.value;
+        renderSearchResults();
+        syncQuickChips();
+      }, 50);
+    });
+    document.getElementById('searchClear').addEventListener('click', function(){
+      searchInput.value = '';
+      state.query = '';
+      renderSearchResults();
+      syncQuickChips();
+      searchInput.focus();
+    });
+    $all('.chip-quick').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var q = chip.getAttribute('data-q');
+        searchInput.value = q;
+        state.query = q;
+        renderSearchResults();
+        syncQuickChips();
+        document.getElementById('resultLine').scrollIntoView({block:'nearest'});
+      });
+    });
+    $all('.filter-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.verdict = btn.getAttribute('data-verdict');
+        $all('.filter-btn').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        renderSearchResults();
+      });
+    });
+    document.getElementById('searchResults').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-select]') : null;
+      if(!btn) return;
+      var id = btn.getAttribute('data-select');
+      var idx = state.selectedIds.indexOf(id);
+      if(idx === -1){
+        state.selectedIds.push(id);
+        toast('검토 요청에 담았습니다');
+      } else {
+        state.selectedIds.splice(idx, 1);
+        toast('검토 요청에서 뺐습니다');
+      }
+      renderSearchResults();
+      renderReview();
+    });
+
+    // 탭 2 파일
+    var dropzone = document.getElementById('dropzone');
+    var fileInput = document.getElementById('fileInput');
+    dropzone.addEventListener('click', function(){ fileInput.click(); });
+    dropzone.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener('change', function(){
+      processFiles(fileInput.files);
+      fileInput.value = '';
+    });
+    ['dragenter','dragover'].forEach(function(ev){
+      dropzone.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag'); });
+    });
+    ['dragleave','dragend'].forEach(function(ev){
+      dropzone.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag'); });
+    });
+    dropzone.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.remove('drag');
+      if(e.dataTransfer && e.dataTransfer.files) processFiles(e.dataTransfer.files);
+    });
+    window.addEventListener('dragover', function(e){ e.preventDefault(); });
+    window.addEventListener('drop', function(e){ e.preventDefault(); });
+
+    document.getElementById('scanPasteBtn').addEventListener('click', scanPastedText);
+    document.getElementById('loadSampleBtn').addEventListener('click', function(){
+      document.getElementById('pasteInput').value = SAMPLE_TEXT;
+      scanPastedText();
+    });
+    document.getElementById('clearAllBtn').addEventListener('click', clearScan);
+
+    // 탭 3 게시판 필터
+    $all('#feedFilters .chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        state.feedBoard = chip.getAttribute('data-board');
+        $all('#feedFilters .chip').forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        renderFeed();
+      });
+    });
+
+    // 탭 4
+    document.getElementById('copyReviewBtn').addEventListener('click', copyReview);
+    document.getElementById('refreshReviewBtn').addEventListener('click', function(){
+      renderReview();
+      toast('문구를 다시 생성했습니다');
+    });
+    document.getElementById('clearSelectionBtn').addEventListener('click', function(){
+      state.selectedIds = [];
+      state.scanSummary = null;
+      renderReview();
+      renderSearchResults();
+      toast('담은 내용을 비웠습니다');
+    });
+  }
+
+  function syncQuickChips(){
+    var q = norm(state.query);
+    $all('.chip-quick').forEach(function(chip){
+      var cq = norm(chip.getAttribute('data-q'));
+      chip.classList.toggle('active', q !== '' && (q === cq || q.indexOf(cq) !== -1 || cq.indexOf(q) !== -1));
+    });
+  }
+
+  /* ============================================================
+   * 초기화
+   * ============================================================ */
+  function init(){
+    initTheme();
+    state.laws = LAWS_EMBED;
+    renderCounts();
+    bindEvents();
+    renderSearchResults();
+    renderScanResult();
+    renderReview();
+    renderHeaderMeta();
+    loadLaws();
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

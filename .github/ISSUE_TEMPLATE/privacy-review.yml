@@ -1,0 +1,99 @@
+name: 개인정보 검토 요청
+description: 개인정보 보호 관점의 검토가 필요한 사항을 공유합니다. 원문 개인정보는 절대 올리지 마세요.
+title: "[검토 요청] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ⚠️ **주의: 개인정보 원문·파일 업로드 금지**
+        > 주민등록번호, 전화번호, 이메일, 성명, 회사 내부 자료 등 실제 개인정보와 파일은 이 이슈에 올리지 마세요.
+        > 검토에 필요한 정보는 **건수·유형·업무 맥락만** 적고, 개인을 알아볼 수 있는 내용은 익명화·집계해서 남겨 주세요.
+        > 로컬 점검 결과를 붙여 넣을 때도 **원문과 파일명은 빼고, 유형별 건수만** 복사해 주세요.
+
+  - type: dropdown
+    id: review_type
+    attributes:
+      label: 검토 유형
+      description: 가장 가까운 항목을 선택해 주세요.
+      options:
+        - 수집·이용 동의 / 고지
+        - 제3자 제공 / 목적 외 이용
+        - 위탁 / 수탁사 관리
+        - 국외 이전
+        - 파기 / 보유기간
+        - 유출 통지·신고 (72시간)
+        - 영상정보처리기기 (CCTV·이동형)
+        - 가명정보 / 익명처리
+        - 민감정보 / 고유식별정보 / 생체정보
+        - 아동(만 14세 미만) 개인정보
+        - 마케팅·광고성 정보
+        - AI / 신기술 (AI 학습, 생성물 표시, 스마트 글래스)
+        - 정보주체 권리 (열람·삭제·처리정지·전송요구)
+        - 안전성 확보조치 (암호화·접속기록·접근통제)
+        - 기타
+    validations:
+      required: true
+
+  - type: input
+    id: summary
+    attributes:
+      label: 한 줄 요약
+      description: 개인정보 원문 없이 이슈를 한 줄로 적어 주세요.
+      placeholder: "예: 이벤트 응모 페이지의 마케팅 동의 항목 분리 여부 검토"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 검토 배경·현황
+      description: 업무 맥락만 적어 주세요. 실제 개인정보(성명·연락처·식별번호 등)와 내부 파일은 쓰지 마세요.
+      placeholder: "예: 오프라인 매장 응모권으로 연락처를 수집할 예정이며, 수집 항목과 동의 문구를 점검받고 싶습니다."
+    validations:
+      required: true
+
+  - type: textarea
+    id: local_scan
+    attributes:
+      label: 로컬 점검 요약 (건수·유형만)
+      description: 보드의 '로컬 파일 업로드 점검' 결과 중 원문을 제외한 요약만 붙여 넣어 주세요.
+      placeholder: "예: 종합 판정 위험 / 주민등록번호 2건, 휴대전화번호 5건, 이메일 3건, 위험 키워드 4건"
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: 보드 판정 결과
+      options:
+        - 미정
+        - 🔴 위험
+        - 🟡 확인
+        - 🟢 안전
+    validations:
+      required: true
+
+  - type: input
+    id: laws
+    attributes:
+      label: 관련 법령·조항 (확인된 것만)
+      placeholder: "예: 개인정보 보호법 제22조, 제24조의2"
+
+  - type: textarea
+    id: question
+    attributes:
+      label: 검토가 필요한 질문
+      description: 어떤 판단이나 보완 조치가 필요한지 적어 주세요.
+      placeholder: "예: ① 별도 동의 문구로 충분한지 ② 보유기간 설정이 적절한지 확인 부탁드립니다."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety_check
+    attributes:
+      label: 개인정보 원문 미포함 확인
+      options:
+        - label: 이 이슈에 실제 개인정보 원문(성명·연락처·식별번호 등)을 포함하지 않았습니다.
+          required: true
+        - label: 개인정보 파일(첨부파일)을 업로드하지 않았습니다.
+          required: true
+        - label: 로컬 점검 요약은 건수·유형만 포함하고 파일명·원문은 제외했습니다.
+          required: true
